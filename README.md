@@ -26,6 +26,9 @@ Every push to `main` triggers a deploy at
 - `index.html` — the entire site
 - `styles.css` — one stylesheet
 - `favicon.svg` — inline SVG favicon
+- `ai-adoption/` — the leadership program page
+- `what-is-a-context-repository/` — plain-English starter page for executives
+- `side-projects/` — personal projects, linked only from the homepage footer
 - `writing/` — the papers, one folder per paper (static HTML, shared stylesheet)
 - `funding-signal/` — weekly funding signal pages and feed (generated, static HTML)
 - `_redirects` — Cloudflare Pages redirect rules (currently just `www` → apex)

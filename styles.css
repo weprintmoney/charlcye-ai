@@ -1265,3 +1265,20 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .abo .stage rect { transition: none; }
 }
+
+/* Homepage hero call to action */
+
+.hero-cta {
+  margin-top: 2rem;
+}
+
+.hero-note {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.section-lede a {
+  color: var(--accent);
+}
