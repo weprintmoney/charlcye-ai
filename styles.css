@@ -489,6 +489,39 @@ footer a:hover {
   border-bottom-color: var(--accent);
 }
 
+.paper-audience {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: 1rem;
+}
+
+.paper-invite {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.paper-invite p {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.paper-toc ul {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+@media (max-width: 600px) {
+  .paper-toc ul {
+    columns: 1;
+  }
+}
+
 .paper-body {
   font-size: 1.05rem;
   line-height: 1.7;
