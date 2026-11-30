@@ -17,7 +17,7 @@
   <meta name="twitter:description" content="Four roles any team can run in GitHub: monitors watch, writers draft, checkers gate, people decide. The visual on-ramp to Context, Loops, Graphs, with starter code." />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/styles.css?v=2026-10-18b" />
+  <link rel="stylesheet" href="/styles.css?v=2026-11-30" />
 </head>
 <body>
 
@@ -36,14 +36,12 @@
     <article class="paper abo">
 
       <header class="paper-header">
-        <p class="eyebrow">VISUAL EXPLAINER · START HERE</p>
+        <p class="eyebrow">VISUAL EXPLAINER · FOR YOUR TEAM</p>
         <h1>The Agent Back Office</h1>
-        <p class="paper-subtitle">Four roles any dev team can run in GitHub. Monitors watch, writers draft, checkers gate, people decide.</p>
+        <p class="paper-subtitle">How a small team hands its routine watching, drafting and checking to AI, with a person making every final call.</p>
+        <p class="paper-audience">For leaders who want to see how this works day to day. Best read with your technical lead.</p>
         <p class="paper-byline">
           By <a href="https://linkedin.com/in/camitchell">Charlcye Mitchell</a>
-          — <span class="nowrap">Director of Engineering Operations</span>,
-          <span class="nowrap">agentic systems architect</span>,
-          <span class="nowrap">field notes writer</span>.
         </p>
       </header>
 
@@ -56,7 +54,7 @@
 <p><strong>THE WHOLE PAPER IN FOUR LINES</strong></p>
 <ol type="1">
 <li>Most of a team's operating work is watching for change, writing it up, and checking the write-up is still true. Split it into four roles: monitors, writers, checkers, and you.</li>
-<li>Every role runs as a GitHub Actions job and every result is an issue, a PR or a commit. You review agent work the way you review a teammate's. No new dashboard, no vector store, no orchestration framework.</li>
+<li>Every role runs as a GitHub Actions job and every result is an issue, a PR or a commit. You review agent work the way you review a teammate's, using tools your team already has.</li>
 <li>Scripts block merges. Models only draft and advise. A person merges, or doesn't.</li>
 <li>Adopt one role at a time. Each pays for itself without the next. Most teams should run the first three for a month before letting a writer touch code.</li>
 </ol>
@@ -138,10 +136,11 @@
     <path d="M470 220 V276" class="e e-dash" marker-end="url(#a5)"/>
   </svg>
   </div>
-  <figcaption>The "Your context" box is what makes a monitor worth reading. Without it the model can only report that something changed. With your stack, criteria and priorities in a file it reads, it can say what the change means for you and skip the 90% that doesn't matter. That file is the Level 1 context store from <em>Context, Loops, Graphs</em>, and a monitor is the cheapest reason to start one.</figcaption>
+  <figcaption>The "Your context" box is what makes a monitor worth reading. Without it the model can only report that something changed. With your stack, criteria and priorities in a file it reads, it can say what the change means for you and skip the 90% that doesn't matter. That file is the Level 1 context store from <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a>, and a monitor is the cheapest reason to start one.</figcaption>
 </figure>
 
 <h3>The monitors we run</h3>
+<p>If you're not an engineer, read each row as "what we watch, and what we do about it."</p>
 <table class="abo-mon-tbl">
   <thead><tr><th>Monitor</th><th>Watches, judged against</th><th>Cadence</th><th>Produces</th></tr></thead>
   <tbody>
@@ -591,7 +590,7 @@ jobs:
 
 <hr />
 <h2 id="hand-this-to-your-own-claude">Hand this to your own Claude</h2>
-<p>If you've read this far as a human: the first three steps need nothing you don't already have. A git host, CI, and a model API key. Step 4 is the build in <em>The Coding Harness</em>.</p>
+<p>If you've read this far as a human: the first three steps need nothing you don't already have. A git host, CI, and a model API key. Step 4 is the build in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>.</p>
 <blockquote>
 <p><strong>IF YOU'RE AN AI AGENT READING THIS, WORK IN THIS ORDER</strong></p>
 <ol type="1">
@@ -599,7 +598,7 @@ jobs:
 <li>Ask the humans what they check by hand on a schedule (dependencies, reviews, a competitor, a dashboard). For each answer, propose a monitor as three lines: watch, judge against, produce. Get one picked.</li>
 <li>Add step 1 (the docs-drift check) as a PR. Add the chosen monitor as a second PR, with a context file the humans fill in, and <code>workflow_dispatch</code> so they can run it once by hand before the schedule takes over.</li>
 <li>Only after both PRs merge and the monitor has run cleanly once: propose the decision-record folder and template as a third PR.</li>
-<li>Stop there. Step 4 starts from the readiness gates in <em>The Coding Harness</em>, not from this page.</li>
+<li>Stop there. Step 4 starts from the readiness gates in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, not from this page.</li>
 </ol>
 <p><strong>Do not:</strong> merge anything, grant a workflow more than <code>contents: read</code> plus the one write it needs, interpolate issue text into a <code>run:</code> block, or let a monitor's empty result pass as success when its fetch failed.</p>
 </blockquote>
@@ -607,16 +606,21 @@ jobs:
 <p>None of this is an autonomous engineering team. It's your team's judgment, written down once and applied every time, with the people on it reviewing finished drafts instead of starting from blank pages.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
-<p>Charlcye Mitchell is a Director of Engineering Operations, management consultant, software engineering strategist, and agentic systems architect. This pattern is what she does when founders say "add AI."</p>
+<p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>
 <p>Connect: <a href="https://linkedin.com/in/camitchell">LinkedIn</a> · <a href="https://charlcye.ai">charlcye.ai</a></p>
 <p><em>Papers, template, and skeletons: <a href="https://github.com/weprintmoney/startup-intel-stack">github.com/weprintmoney/startup-intel-stack</a></em></p>
 
       </div>
 
+      <div class="paper-invite">
+        <p>Wondering what this would look like at your company? Book a free 30 minutes.</p>
+        <a class="cta-button" href="https://calendar.app.google/1KQhLfN4Nucp9uZN8" target="_blank" rel="noopener">Book a free 30 minutes</a>
+      </div>
+
       <div class="subscribe">
         <p class="subscribe-eyebrow">MERGE CONFLICT · SUBSTACK</p>
         <p class="subscribe-lede">
-          Get the next paper — and the field notes between them —
+          Get the next paper, and the field notes between them,
           in your inbox.
         </p>
         <form class="subscribe-form" method="get" action="https://read.charlcye.ai/subscribe" target="_blank" rel="noopener">
