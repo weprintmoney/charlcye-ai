@@ -80,6 +80,8 @@
     const tags = [];
     if (ok) tags.push(el("span", { class: "sb-tag sb-tag-ok", text: "covered" }));
     else if (h.gap) tags.push(el("span", { class: "sb-tag sb-tag-gap", text: "no protection" }));
+    const at = arch.hops.indexOf(h);
+    if (arch.hops.some((x, i) => i < at && x.party === h.party && x.step === h.step)) tags.unshift(el("span", { class: "sb-tag", text: "additional risk" }));
     if (h.incidents.length) tags.push(el("span", { class: "sb-tag sb-tag-inc", text: h.incidents.length === 1 ? "1 incident" : `${h.incidents.length} incidents` }));
     return el("button", { type: "button", class: `sb-hop ev-b-${h.ev}${ok ? " is-covered" : ""}`, "data-hop": h.id, title: h.ev_label, onclick: () => openHop(h) },
       el("span", { class: "sb-hop-party", text: cap(h.party) }),
