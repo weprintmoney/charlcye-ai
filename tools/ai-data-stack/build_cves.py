@@ -8,14 +8,20 @@ NVD data gives the same file.
 
 Usage: build_cves.py <cache-dir> [--offline]
 Writes ai-data-stack/cves.json and <cache-dir>/review.tsv (every decision).
+Leaves cves.json untouched when the CVEs and their stops have not changed.
+Stops with an error, and writes nothing, if the result looks wrong: far fewer
+CVEs than the current file, or a known exploited CVE missing.
+Set NVD_API_KEY to use an NVD key (faster rate limit).
 """
-import json, re, sys, time, urllib.parse, urllib.request, pathlib, datetime
+import json, os, re, sys, time, urllib.parse, urllib.request, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SINCE = "2023-01-01"
 NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 UA = {"User-Agent": "ai-data-stack-cve-list/1.0"}
+KEY = os.environ.get("NVD_API_KEY", "")
+CANARIES = {"CVE-2025-3248": "Langflow", "CVE-2025-68613": "n8n"}   # both on the KEV list; must come back marked exploited
 
 TENANT = re.compile(r"tenan(t|cy)|cross-(user|workspace|organi[sz]ation)|\bIDOR\b|insecure direct object|"
                     r"(another|other|different|any|arbitrary) (user|workspace|organi[sz]ation|account|team|project)(s|'s|s')? "
@@ -206,9 +212,10 @@ def get(url, path, tries=6):
     if "--offline" in sys.argv: return None
     for n in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+            hdr = dict(UA, apiKey=KEY) if KEY and url.startswith(NVD) else UA
+            with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=90) as r:
                 body = r.read().decode()
-            json.loads(body); path.write_text(body); time.sleep(6.5); return json.loads(body)
+            json.loads(body); path.write_text(body); time.sleep(1 if KEY else 6.5); return json.loads(body)
         except Exception as e:
             print(f"  retry {n+1} {path.name}: {e}", file=sys.stderr); time.sleep(10 + 15 * n)
     raise SystemExit(f"gave up on {url}")
@@ -278,9 +285,25 @@ def main():
            "fields": ["date", "product", "score", "exploited", "text"],
            "cves": {i: [e["date"], e["product"], e["score"], int(e["kev"]), e["text"]] for i, e in sorted(found.items())},
            "stops": dict(sorted(by.items()))}
-    (ROOT / "ai-data-stack/cves.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
     (cache / "review.tsv").write_text("\n".join("\t".join(r[:5] + [re.sub(r"\s+", " ", r[5])[:400]]) for r in review))
     print(f"{len(found)} CVEs on {len(by)} stops, {sum(e['kev'] for e in found.values())} in KEV", file=sys.stderr)
+    target = ROOT / "ai-data-stack/cves.json"
+    old = json.loads(target.read_text()) if target.exists() else {"cves": {}, "stops": {}}
+    for cid, product in CANARIES.items():
+        e = found.get(cid)
+        if not e or e["product"] != product or not e["kev"]: raise SystemExit(f"check failed: {cid} ({product}) missing or not marked exploited")
+    if len(found) < 0.9 * len(old["cves"]): raise SystemExit(f"check failed: {len(found)} CVEs, down from {len(old['cves'])}")
+    if old["cves"] == json.loads(json.dumps(out["cves"])) and old["stops"] == out["stops"]:
+        print("no change", file=sys.stderr); return
+    added = sorted(set(out["cves"]) - set(old["cves"])); gone = sorted(set(old["cves"]) - set(out["cves"]))
+    newly = sorted(i for i in out["cves"] if out["cves"][i][3] and i in old["cves"] and not old["cves"][i][3])
+    lines = [f"{len(added)} added, {len(gone)} removed, {len(newly)} newly marked exploited. Total {len(found)} on {len(by)} stops.", ""]
+    lines += [f"- {i} ({out['cves'][i][1]}){' exploited' if out['cves'][i][3] else ''}" for i in added[:200]]
+    if len(added) > 200: lines.append(f"- and {len(added) - 200} more")
+    if gone: lines += ["", "Removed: " + ", ".join(gone[:100])]
+    if newly: lines += ["", "Newly marked exploited: " + ", ".join(newly)]
+    (cache / "summary.md").write_text("\n".join(lines) + "\n")
+    target.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
