@@ -46,7 +46,7 @@
       return el("button", { type: "button", class: "sb-arch", role: "listitem", "aria-pressed": String(arch === a), "data-key": a.key, onclick: () => pick(a, true) },
         el("h3", { text: a.name }),
         el("p", { text: a.blurb }),
-        el("div", { class: "sb-meta" }, `${a.hops.length} stops · `, el("b", { text: `${real} already happened` }), gaps ? ` · ${gaps} with no product` : ""));
+        el("div", { class: "sb-meta" }, `${a.hops.length} stops · `, el("b", { text: `${real} already happened` }), gaps ? ` · ${gaps} with no protection` : ""));
     }));
   }
 
@@ -79,7 +79,7 @@
     const ok = covered(h);
     const tags = [];
     if (ok) tags.push(el("span", { class: "sb-tag sb-tag-ok", text: "covered" }));
-    else if (h.gap) tags.push(el("span", { class: "sb-tag sb-tag-gap", text: "no product" }));
+    else if (h.gap) tags.push(el("span", { class: "sb-tag sb-tag-gap", text: "no protection" }));
     if (h.incidents.length) tags.push(el("span", { class: "sb-tag sb-tag-inc", text: h.incidents.length === 1 ? "1 incident" : `${h.incidents.length} incidents` }));
     return el("button", { type: "button", class: `sb-hop ev-b-${h.ev}${ok ? " is-covered" : ""}`, "data-hop": h.id, title: h.ev_label, onclick: () => openHop(h) },
       el("span", { class: "sb-hop-party", text: cap(h.party) }),
