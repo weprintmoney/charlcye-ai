@@ -52,6 +52,13 @@
 .sb-tag-gap { background: #fbeceb; color: #b3261e; }
 .sb-tag-ok { background: #e3f2e8; color: #2e7d4f; }
 .sb-tag-inc { background: #fff4e0; color: #8a4b00; }
+.sb-tag-cve { background: #eceaf5; color: #4b3a80; }
+.sb-cves { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-direction: column; gap: .55rem; }
+.sb-cves li { font-size: .85rem; line-height: 1.4; }
+.sb-cves a { font-family: var(--mono); font-size: .8rem; font-weight: 600; }
+.sb-cves li > span:last-child { color: var(--muted); display: block; }
+.sb-cves .sb-tag { margin-left: .35rem; }
+.sb-cves-more { margin-top: .6rem; } .sb-cves-more summary { cursor: pointer; font-size: .85rem; color: var(--accent); }
 
 /* stack panel */
 .sb-stack { position: sticky; top: 4.5rem; }
