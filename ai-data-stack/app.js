@@ -46,7 +46,7 @@
       return el("button", { type: "button", class: "sb-arch", role: "listitem", "aria-pressed": String(arch === a), "data-key": a.key, onclick: () => pick(a, true) },
         el("h3", { text: a.name }),
         el("p", { text: a.blurb }),
-        el("div", { class: "sb-meta" }, `${a.hops.length} stops · `, el("b", { text: `${real} already happened` }), gaps ? ` · ${gaps} with no protection` : ""));
+        el("div", { class: "sb-meta" }, `${a.hops.length} stops · `, el("b", { text: `real leaks or attacks at ${real}` }), gaps ? ` · no protection at ${gaps}` : ""));
     }));
   }
 
