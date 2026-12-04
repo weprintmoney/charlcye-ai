@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI data stack builder — Charlcye Mitchell</title>
+  <meta name="description" content="Pick what you're building with AI, follow your data hop by hop, and build the stack that protects it." />
+  <meta name="author" content="Charlcye Mitchell" />
+  <link rel="canonical" href="https://charlcye.ai/ai-data-stack/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Where does your data go when you use AI?" />
+  <meta property="og:description" content="Pick what you're building with AI, follow your data hop by hop, and build the stack that protects it." />
+  <meta property="og:url" content="https://charlcye.ai/ai-data-stack/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Where does your data go when you use AI?" />
+  <meta name="twitter:description" content="Pick what you're building with AI, follow your data hop by hop, and build the stack that protects it." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/ai-data-stack/stack.css" />
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-nav-brand" href="/">Charlcye Mitchell</a>
+      <ul class="site-nav-links">
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#writing">Writing</a></li>
+        <li><a href="/#connect">Connect</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="sb-main">
+    <header class="paper-header sb-header">
+      <p class="eyebrow">INTERACTIVE · AI DATA PROTECTION</p>
+      <h1>Where does your data go when you use AI?</h1>
+      <p class="paper-subtitle">Pick what you're building. Follow your data from stop to stop, see who can read it and where that has already gone wrong, then build the stack that protects it.</p>
+    </header>
+
+    <section class="sb-step" aria-labelledby="pick-h">
+      <h2 id="pick-h" class="sb-h2"><span class="sb-num">1</span> What are you building?</h2>
+      <div id="arch-grid" class="sb-arch-grid" role="list"></div>
+    </section>
+
+    <section id="builder" class="sb-step" hidden aria-labelledby="journey-h">
+      <h2 id="journey-h" class="sb-h2"><span class="sb-num">2</span> <span id="journey-title">Follow your data</span></h2>
+      <p class="sb-lede" id="journey-lede"></p>
+      <div class="sb-legend" aria-label="Legend">
+        <span><i class="sb-dot ev-OBSERVED"></i>Happened in the wild</span>
+        <span><i class="sb-dot ev-DOCUMENTED"></i>Documented by the provider</span>
+        <span><i class="sb-dot ev-DEMONSTRATED"></i>Shown by researchers</span>
+        <span><i class="sb-dot ev-THEORETICAL"></i>Possible, not yet seen</span>
+        <span><i class="sb-dot sb-dot-ok"></i>Covered by your stack</span>
+      </div>
+      <div class="sb-layout">
+        <div id="journey" class="sb-journey"></div>
+        <aside class="sb-stack" aria-labelledby="stack-h">
+          <div class="sb-stack-inner">
+            <h3 id="stack-h">Your stack</h3>
+            <div class="sb-score">
+              <svg viewBox="0 0 120 120" class="sb-ring" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" class="sb-ring-bg" />
+                <circle cx="60" cy="60" r="50" class="sb-ring-fg" id="ring" />
+              </svg>
+              <div class="sb-score-text">
+                <strong id="score-pct">0%</strong>
+                <span id="score-detail"></span>
+              </div>
+            </div>
+            <p class="sb-small" id="score-note"></p>
+            <h4>Add protections</h4>
+            <p class="sb-small">Each one covers the stops where vendors in that category say they apply.</p>
+            <ul id="cat-toggles" class="sb-toggles"></ul>
+            <h4>Fixes no product sells</h4>
+            <p class="sb-small">These stops have no product on the market. A setting, a contract or where you run things closes them.</p>
+            <ul id="fix-toggles" class="sb-toggles"></ul>
+            <div class="sb-actions">
+              <button type="button" id="share-btn" class="sb-btn sb-btn-primary">Copy link to this stack</button>
+              <button type="button" id="checklist-btn" class="sb-btn">Copy my checklist</button>
+              <button type="button" id="reset-btn" class="sb-btn sb-btn-quiet">Start over</button>
+            </div>
+            <p id="toast" class="sb-toast" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sb-step" aria-labelledby="dir-h">
+      <h2 id="dir-h" class="sb-h2"><span class="sb-num">3</span> Browse the protections</h2>
+      <p class="sb-lede">Every kind of protection on the map, what it does and what it can't, and the companies that offer it. A listing describes what a product does. It isn't a rating or an endorsement.</p>
+      <input id="dir-search" class="sb-search" type="search" placeholder="Search companies or protections" aria-label="Search companies or protections" />
+      <div id="directory" class="sb-dir"></div>
+    </section>
+
+    <section class="sb-step sb-about" aria-labelledby="about-h">
+      <h2 id="about-h" class="sb-h2">How this works</h2>
+      <p>This map is complete only relative to public knowledge. It traces seven common ways teams build with AI, stop by stop, and records who can read your data at each stop. Each stop is labeled by how we know: it happened in the wild, the provider documents it, researchers showed it, or it's possible but nobody has seen it yet. Incident links go to the original reporting.</p>
+      <p>A stop counts as covered when you add a protection whose vendors say they address that stop. Covered means a product exists for it. It doesn't mean the stop is safe, and nobody here has tested these products together. Stops marked "no product" can only be closed by a contract, a setting, or where you run things.</p>
+      <p>Companies are listed if they're operating today and protect data that exists because of AI. Listings describe what each product does, in plain words, and link to the company. They are not ratings. If a listing is wrong or a company is missing, <a href="/#connect">tell me</a>.</p>
+      <p class="sb-small">Data as of <span id="as-of"></span>.</p>
+    </section>
+  </main>
+
+  <div id="drawer" class="sb-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-h">
+    <div class="sb-drawer-panel">
+      <button type="button" class="sb-drawer-close" id="drawer-close" aria-label="Close">×</button>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="/ai-data-stack/app.js" defer></script>
+</body>
+</html>
