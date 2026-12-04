@@ -16,7 +16,7 @@
   const REAL = new Set(["OBSERVED", "DOCUMENTED"]);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-  let D, CATS, VBYCAT = {}, arch = null;
+  let D, CATS, VBYCAT = {}, CVES = { stops: {}, cves: {} }, arch = null;
   const state = { cats: new Set(), fixes: new Set() };
 
   // ---------- state in the URL, so a stack can be shared ----------
@@ -83,6 +83,8 @@
     const at = arch.hops.indexOf(h);
     if (arch.hops.some((x, i) => i < at && x.party === h.party && x.step === h.step)) tags.unshift(el("span", { class: "sb-tag", text: "additional risk" }));
     if (h.incidents.length) tags.push(el("span", { class: "sb-tag sb-tag-inc", text: h.incidents.length === 1 ? "1 incident" : `${h.incidents.length} incidents` }));
+    const cv = CVES.stops[h.id];
+    if (cv) tags.push(el("span", { class: "sb-tag sb-tag-cve", text: cv.length === 1 ? "1 CVE" : `${cv.length} CVEs` }));
     return el("button", { type: "button", class: `sb-hop ev-b-${h.ev}${ok ? " is-covered" : ""}`, "data-hop": h.id, title: h.ev_label, onclick: () => openHop(h) },
       el("span", { class: "sb-hop-party", text: cap(h.party) }),
       el("span", { class: "sb-hop-step", text: cap(h.step) }),
@@ -150,6 +152,22 @@
       kids.push(el("h4", { text: "When it happened" }),
         el("ul", {}, h.incidents.map(i => el("li", {}, el("a", { href: i.url, rel: "noopener", target: "_blank", text: i.name }), ` (${i.date.slice(0, 7)})`))));
     }
+    const cv = CVES.stops[h.id];
+    if (cv) {
+      const used = cv.filter(id => CVES.cves[id][3]).length;
+      const row = id => {
+        const [date, product, score, kev, text] = CVES.cves[id];
+        return el("li", {},
+          el("a", { href: `https://nvd.nist.gov/vuln/detail/${id}`, rel: "noopener", target: "_blank", text: id }),
+          ` ${product}, ${date.slice(0, 7)}${score == null ? "" : `, severity ${score}`}`,
+          kev ? el("span", { class: "sb-tag sb-tag-gap", text: "exploited" }) : null,
+          el("span", { text }));
+      };
+      kids.push(el("h4", { text: "Known flaws in software that runs here" }),
+        el("p", { class: "sb-small", text: `${cv.length} published vulnerabilit${cv.length === 1 ? "y" : "ies"} since 2023 in the open-source and vendor software commonly used at this stop${used ? `, ${used} of them on the U.S. government's list of flaws attackers have used` : ""}. A flaw on this list was found and reported. Most were fixed in a later version.` }),
+        el("ul", { class: "sb-cves" }, cv.slice(0, 5).map(row)),
+        cv.length > 5 ? el("details", { class: "sb-cves-more" }, el("summary", { text: `Show ${cv.length - 5} more` }), el("ul", { class: "sb-cves" }, cv.slice(5).map(row))) : null);
+    }
     kids.push(el("h4", { text: "What protects it" }));
     if (h.gap) {
       const on = state.fixes.has(h.id);
@@ -216,6 +234,7 @@
     CATS = D.categories;
     for (const v of D.vendors) for (const c of v.cats) (VBYCAT[c] = VBYCAT[c] || []).push(v);
     $("#as-of").textContent = D.as_of;
+    fetch("/ai-data-stack/cves.json").then(r => r.json()).then(j => { CVES = j; if (arch) refreshCards(); }).catch(() => {});
     const fromHash = readHash();
     renderArchs(); renderDirectory();
     if (fromHash) {

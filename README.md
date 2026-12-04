@@ -30,6 +30,8 @@ Every push to `main` triggers a deploy at
 - `what-is-a-context-repository/` — plain-English starter page for executives
 - `side-projects/` — personal projects, linked only from the homepage footer
 - `writing/` — the papers, one folder per paper (static HTML, shared stylesheet)
+- `ai-data-stack/` — the AI data stack builder (`data.json` holds the map; `cves.json` is generated)
+- `tools/ai-data-stack/build_cves.py` — rebuilds `cves.json` from the NVD and the CISA KEV catalog
 - `funding-signal/` — weekly funding signal pages and feed (generated, static HTML)
 - `_redirects` — Cloudflare Pages redirect rules (currently just `www` → apex)
 
