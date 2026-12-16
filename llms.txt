@@ -1,0 +1,24 @@
+# Charlcye Mitchell
+
+> Charlcye Mitchell helps leadership teams put AI to work on the problems they already have. She works in person, out of Austin, Texas, and starts with a free 30-minute conversation. She has spent her career between finance and engineering and has led engineering operations herself.
+
+## About
+- [Home](https://charlcye.ai/): what she does, how to work with her, contact
+- [Press and bios](https://charlcye.ai/press/): short, medium and long bio to reuse word for word
+
+## Work
+- [AI programs for leadership teams](https://charlcye.ai/ai-adoption/): free 30-minute overview, 30-day context-repository build, leadership days, prices
+- [What is a context repository?](https://charlcye.ai/what-is-a-context-repository/): the plain-English version
+
+## Writing
+- [The Agent Back Office](https://charlcye.ai/writing/the-agent-back-office/): how a small team hands routine watching, drafting and checking to AI, with a person making every final call
+- [Context, Loops, Graphs](https://charlcye.ai/writing/context-loops-graphs/): the order to build AI systems in
+- [The Coding Harness](https://charlcye.ai/writing/the-coding-harness/): field notes on agentic coding
+- [Merge Conflict newsletter](https://read.charlcye.ai)
+
+## Other
+- [Things I made for fun](https://charlcye.ai/side-projects/)
+
+## Profiles
+- [LinkedIn](https://linkedin.com/in/camitchell)
+- [GitHub](https://github.com/weprintmoney)
