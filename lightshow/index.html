@@ -31,10 +31,13 @@ a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;line-height:1.05}
 
-header{padding:44px 0 8px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+header{padding:44px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
 header h1{font-size:clamp(44px,7vw,76px);color:var(--amber)}
 header p{margin-top:16px;max-width:34em;color:var(--snow)}
 header p.small{color:var(--mist);font-size:15px}
+header ul{margin:14px 0 0;padding-left:1.2em;display:grid;gap:6px}
+header>div{min-width:0}
+header li b{color:var(--amber)}
 .hero{border-radius:18px;overflow:hidden;border:6px solid var(--snow);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(1.5deg)}
 .hero img{display:block;width:100%;height:auto}
 .btn{display:inline-block;margin-top:22px;background:var(--cranberry);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 4px 0 #7d1626}
@@ -101,7 +104,17 @@ footer a{color:var(--amber)}
 <header>
   <div>
     <h1>Our Christmas light show</h1>
-    <p>One of this year’s most fun discoveries was how easy animation and projection mapping is with Claude! Claude picked out “Louis Wishes You a Cool Yule, the Louis Armstrong Christmas album” for the show, ordered the lights, animated the scenes with characters it saw in our wedding film, and created the whole show! We just hung the lights. How wild is that?! Check it out!</p>
+    <p>One of my favorite discoveries this year was how easy it is to pull off holiday animation and projection mapping using Claude.</p>
+    <p>Normally, putting together a custom light show takes hours of technical setup, animation, and syncing—but Claude handled almost the entire thing for me. It:</p>
+    <ul>
+      <li><b>Picked the soundtrack:</b> Chose <i>Louis Wishes You a Cool Yule</i> (Louis Armstrong’s Christmas album) to set the vibe.</li>
+      <li><b>Handled the shopping:</b> Ordered the exact lights we needed.</li>
+      <li><b>Built the animation:</b> Designed custom scenes featuring characters pulled directly from our wedding film.</li>
+      <li><b>Put the show together:</b> Synced and programmed the entire display from start to finish.</li>
+    </ul>
+    <p>All we had to do was hang up the lights and hit play. If you’ve ever been curious about trying projection mapping or a custom light show, it’s way more approachable than you might think.</p>
+    <p class="small"><i>(And to everyone we love who didn’t make it into the animation this year—we’re so sorry! Our cast was limited to the wedding film this time around, so you’ll have to wait for the sequel.)</i></p>
+    <p>Check it out!</p>
     <a class="btn" href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Watch the whole show</a>
     <a class="jump" href="#cast">Find the ones you’re in</a>
   </div>
