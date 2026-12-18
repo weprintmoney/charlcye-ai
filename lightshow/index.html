@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Christmas light show</title>
+<meta name="description" content="The program and the cast for the Christmas light show on the front of our house.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Our Christmas light show">
+<meta property="og:description" content="19 little Christmas films on the front of our house. Find the one you’re in.">
+<meta property="og:image" content="https://charlcye.ai/lightshow/cast/our-family.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* A storybook night: the films' own gouache palette. A paper playbill pinned on the night sky, then the cast as snapshots. */
+  --night:#0f1b3d; --night-2:#18295a; --snow:#f7f3ea; --paper:#fbf6e9; --ink:#1c2340;
+  --amber:#f6c667; --cranberry:#b8263b; --pine:#2f7d57; --mist:#b9c3e0;
+  --display:"Mountains of Christmas","Georgia",serif;
+  --body:"Schibsted Grotesk",-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--snow);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 20% 8%,rgba(255,255,255,.9) 0 1px,transparent 1.5px),radial-gradient(circle at 70% 14%,rgba(255,255,255,.7) 0 1px,transparent 1.5px),radial-gradient(circle at 45% 4%,rgba(255,255,255,.6) 0 1.2px,transparent 1.8px),radial-gradient(circle at 88% 6%,rgba(255,255,255,.8) 0 1px,transparent 1.5px),radial-gradient(circle at 8% 18%,rgba(255,255,255,.5) 0 1px,transparent 1.5px),linear-gradient(var(--night),var(--night-2) 60%,var(--night));
+  background-size:420px 300px,380px 340px,520px 260px,460px 380px,300px 420px,100% 100%}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;line-height:1.05}
+
+header{padding:44px 0 8px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+header h1{font-size:clamp(44px,7vw,76px);color:var(--amber)}
+header p{margin-top:16px;max-width:34em;color:var(--snow)}
+header p.small{color:var(--mist);font-size:15px}
+.hero{border-radius:18px;overflow:hidden;border:6px solid var(--snow);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.hero img{display:block;width:100%;height:auto}
+.btn{display:inline-block;margin-top:22px;background:var(--cranberry);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 4px 0 #7d1626}
+.btn:hover{background:#cc2f46}
+.jump{margin-left:14px;color:var(--amber);font-weight:500}
+
+section{padding:56px 0 0}
+h2{font-size:clamp(34px,5vw,48px);color:var(--amber)}
+.lede{margin-top:8px;color:var(--mist);max-width:40em}
+
+.bill{margin-top:24px;background:var(--paper);color:var(--ink);border-radius:14px;padding:26px 26px 18px;box-shadow:0 14px 34px rgba(0,0,0,.4);
+  border-top:10px solid var(--cranberry)}
+.bill ol{list-style:none}
+.bill li+li{border-top:1px dashed #cfc5a8}
+.bill a{display:grid;grid-template-columns:34px 1fr auto 48px;gap:12px;align-items:center;padding:11px 6px;text-decoration:none;border-radius:8px}
+.bill a:hover{background:#f1e8cf}
+.bill .n{font:700 24px/1 var(--display);color:var(--cranberry);text-align:center}
+.bill .t{font-weight:700}
+.bill .t small{display:block;font-weight:400;font-size:14.5px;color:#535a78}
+.bill .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.k-song{background:#dff0e6;color:#1f6042}.k-storytime{background:#f9dfe3;color:#8f1c2e}.k-poem{background:#fbeac0;color:#7a5a08}
+.bill .r{font-variant-numeric:tabular-nums;color:#535a78;text-align:right;font-size:15px}
+.bill .foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);margin-top:8px;padding:14px 6px 4px;font-size:15px}
+.bill .foot a{display:inline;padding:0;color:var(--cranberry);font-weight:700;text-decoration:underline}
+
+.us{margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 20px;max-width:46em}
+.us b{color:var(--amber)}
+.grid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px}
+.card{background:var(--snow);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card .body{padding:14px 16px 16px}
+.card h3{font-size:18px;line-height:1.25;text-wrap:balance}
+.card .doing{font-size:14.5px;color:#535a78;margin-top:3px}
+.card .in{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.card .in a{color:var(--cranberry);font-weight:700}
+.at{color:#6a7089;font-size:13.5px;white-space:nowrap}
+
+.guests{margin-top:18px;list-style:none;display:grid;gap:10px;max-width:46em}
+.guests li{padding-left:18px;position:relative}
+.guests li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.guests a{color:var(--amber)}
+.guests .at{color:var(--mist)}
+footer{margin-top:64px;padding:28px 0 44px;border-top:1px solid rgba(255,255,255,.14);color:var(--mist);font-size:15px}
+footer p+p{margin-top:8px}
+footer a{color:var(--amber)}
+
+@media (max-width:760px){
+  header{grid-template-columns:1fr;gap:26px;padding-top:30px}
+  .hero{transform:none;order:-1}
+  .bill{padding:18px 12px 12px}
+  .bill a{grid-template-columns:28px 1fr 44px;gap:10px}
+  .bill .k{grid-column:2;grid-row:2;justify-self:start;margin-top:-4px}
+  .jump{display:block;margin:14px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Our Christmas light show</h1>
+    <p>Merry Christmas from Charlcye, Eiman and Pashmaloo. This year we turned the front of our house into a little movie screen and made 19 short Christmas films to play on it. A lot of you are in them.</p>
+    <p class="small">Pashmaloo is the white sheepadoodle with the gray ears. He’s in every single one.</p>
+    <a class="btn" href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Watch the whole show</a>
+    <a class="jump" href="#cast">Find the ones you’re in</a>
+  </div>
+  <div class="hero"><img src="cast/our-family.jpg" alt="Charlcye and Eiman dancing in the snow in front of their house while Pashmaloo hops beside them" width="720" height="540"></div>
+</header>
+
+<section id="program">
+  <h2>Tonight’s program</h2>
+  <p class="lede">The whole show runs about 50 minutes. Every film stands on its own, so tap any one to watch just that.</p>
+  <div class="bill">
+    <ol>
+<li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s"><span class="n">1</span><span class="t">Feliz Navidad<small>28 families of friends and relatives, each in front of their own house</small></span><span class="k k-song">Song</span><span class="r">3:02</span></a></li>
+<li><a href="https://youtu.be/Hw7AhAHdwt8"><span class="n">2</span><span class="t">Cool Yule<small>Christmas Eve swing at a Texas dance hall</small></span><span class="k k-song">Song</span><span class="r">2:56</span></a></li>
+<li><a href="https://youtu.be/9cw3cQJZN3g"><span class="n">3</span><span class="t">Scrooge<small>A Christmas Carol: the counting-house</small></span><span class="k k-storytime">Storytime</span><span class="r">1:58</span></a></li>
+<li><a href="https://youtu.be/B2G79-W6AGY"><span class="n">4</span><span class="t">Winter Wonderland<small>A snow day in the neighborhood</small></span><span class="k k-song">Song</span><span class="r">3:01</span></a></li>
+<li><a href="https://youtu.be/OWPgaRTBEXc"><span class="n">5</span><span class="t">’Zat You, Santa Claus?<small>Pashmaloo hears a knock on Christmas Eve</small></span><span class="k k-song">Song</span><span class="r">2:47</span></a></li>
+<li><a href="https://youtu.be/U9BF5ioaQEI"><span class="n">6</span><span class="t">Marley’s Ghost<small>A Christmas Carol: the ghost’s visit</small></span><span class="k k-storytime">Storytime</span><span class="r">2:10</span></a></li>
+<li><a href="https://youtu.be/leTMrpAq01s"><span class="n">7</span><span class="t">Christmas in New Orleans<small>A night out in the French Quarter</small></span><span class="k k-song">Song</span><span class="r">2:54</span></a></li>
+<li><a href="https://youtu.be/AXpeeIvdAmU"><span class="n">8</span><span class="t">Baby, It’s Cold Outside<small>She ought to go, but it’s snowing</small></span><span class="k k-song">Song</span><span class="r">2:40</span></a></li>
+<li><a href="https://youtu.be/z76jhnmqOGo"><span class="n">9</span><span class="t">Fezziwig’s Ball<small>A Christmas Carol: the party</small></span><span class="k k-storytime">Storytime</span><span class="r">2:12</span></a></li>
+<li><a href="https://youtu.be/y5Up_WIMhrg"><span class="n">10</span><span class="t">Christmas Night in Harlem<small>A block party and a ballroom</small></span><span class="k k-song">Song</span><span class="r">2:39</span></a></li>
+<li><a href="https://youtu.be/oSzHxDNMa0E"><span class="n">11</span><span class="t">Home Alone<small>A boy, a dog and an empty house</small></span><span class="k k-storytime">Storytime</span><span class="r">2:11</span></a></li>
+<li><a href="https://youtu.be/yEYNv-N947g"><span class="n">12</span><span class="t">I’ve Got My Love to Keep Me Warm<small>Our wedding party in a cold snap</small></span><span class="k k-song">Song</span><span class="r">3:10</span></a></li>
+<li><a href="https://youtu.be/wOE0DHc_mGc"><span class="n">13</span><span class="t">The Night Before Christmas<small>The whole poem, read aloud, set at our house</small></span><span class="k k-poem">Poem</span><span class="r">6:21</span></a></li>
+<li><a href="https://youtu.be/eEIF3kGK5oM"><span class="n">14</span><span class="t">The Courtroom<small>Miracle on 34th Street: the mail arrives</small></span><span class="k k-storytime">Storytime</span><span class="r">1:34</span></a></li>
+<li><a href="https://youtu.be/zqgDpidWKpA"><span class="n">15</span><span class="t">White Christmas<small>Waiting for snow in Austin</small></span><span class="k k-song">Song</span><span class="r">2:39</span></a></li>
+<li><a href="https://youtu.be/G_6vo8oGHtY"><span class="n">16</span><span class="t">Lights, Please<small>The school pageant and the Christmas story</small></span><span class="k k-storytime">Storytime</span><span class="r">1:40</span></a></li>
+<li><a href="https://youtu.be/hrMEPLMY02g"><span class="n">17</span><span class="t">Moments to Remember<small>The family scrapbook</small></span><span class="k k-song">Song</span><span class="r">3:07</span></a></li>
+<li><a href="https://youtu.be/NUhbJf4lfQI"><span class="n">18</span><span class="t">Every Time a Bell Rings<small>It’s a Wonderful Life: the ending</small></span><span class="k k-storytime">Storytime</span><span class="r">1:26</span></a></li>
+<li><a href="https://youtu.be/RmsZD62nUck"><span class="n">19</span><span class="t">What a Wonderful World<small>A year in Austin, and goodnight</small></span><span class="k k-song">Song</span><span class="r">2:18</span></a></li>
+    </ol>
+    <div class="foot"><span>Eleven songs, seven story scenes and one poem.</span><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Play all 19 in order</a></div>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>The cast</h2>
+  <p class="lede">Everybody opens the show in Feliz Navidad, out in the snow in front of their own house. Some of you turn up again later. Find your family and tap a film to see yourself.</p>
+  <p class="us"><b>Charlcye, Eiman and Pashmaloo</b> are in nearly everything. If you stood up with us at our wedding, you’re also in <a href="https://youtu.be/yEYNv-N947g">I’ve Got My Love to Keep Me Warm</a>, in your tux or your gown.</p>
+  <div class="grid">
+<article class="card"><img src="cast/chase-arlie.jpg" alt="Chase and Arlie’s family, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Chase and Arlie’s family</h3><p class="doing">Salsa in the front yard</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=77">Fezziwig’s Ball</a> <span class="at">at 1:18</span></li><li><a href="https://youtu.be/zqgDpidWKpA?t=132">White Christmas</a> <span class="at">at 2:13</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=88">What a Wonderful World</a> <span class="at">at 1:29</span></li></ul></div></article>
+<article class="card"><img src="cast/beecham.jpg" alt="The Beechams, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Beechams</h3><p class="doing">Putting the head on a snowman</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=19">Every Time a Bell Rings</a> <span class="at">at 0:20</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=70">What a Wonderful World</a> <span class="at">at 1:11</span></li></ul></div></article>
+<article class="card"><img src="cast/connor.jpg" alt="The Connors, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Connors</h3><p class="doing">A country-western two-step</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=77">Fezziwig’s Ball</a> <span class="at">at 1:18</span></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=37">Christmas Night in Harlem</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/chou.jpg" alt="Serena, Tim and their daughter, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Serena, Tim and their daughter</h3><p class="doing">A stroll with the stroller and shopping bags</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=34">Christmas in New Orleans</a> <span class="at">at 0:35</span></li><li><a href="https://youtu.be/oSzHxDNMa0E?t=32">Home Alone</a> <span class="at">at 0:33</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=119">Moments to Remember</a> <span class="at">at 2:00</span></li></ul></div></article>
+<article class="card"><img src="cast/crouch.jpg" alt="The Crouches, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Crouches</h3><p class="doing">Tossing a snowball for the dog to catch</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/eEIF3kGK5oM?t=84">The Courtroom</a> <span class="at">at 1:25</span></li><li><a href="https://youtu.be/G_6vo8oGHtY">Lights, Please</a> <span class="at">right at the start</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=53">Moments to Remember</a> <span class="at">at 0:54</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=64">What a Wonderful World</a> <span class="at">at 1:05</span></li></ul></div></article>
+<article class="card"><img src="cast/mitchell-parents.jpg" alt="Charlcye’s mom, dad and grandmother, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Charlcye’s mom, dad and grandmother</h3><p class="doing">Feeding hay to a longhorn with a wreath on its horn</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=77">Fezziwig’s Ball</a> <span class="at">at 1:18</span></li><li><a href="https://youtu.be/zqgDpidWKpA?t=132">White Christmas</a> <span class="at">at 2:13</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=29">Moments to Remember</a> <span class="at">at 0:30</span></li></ul></div></article>
+<article class="card"><img src="cast/villavieja.jpg" alt="The Villaviejas, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Villaviejas</h3><p class="doing">The kids ambush their dad with snowballs</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=37">Christmas Night in Harlem</a> <span class="at">at 0:38</span></li><li><a href="https://youtu.be/oSzHxDNMa0E?t=77">Home Alone</a> <span class="at">at 1:18</span></li><li><a href="https://youtu.be/eEIF3kGK5oM?t=27">The Courtroom</a> <span class="at">at 0:28</span></li><li><a href="https://youtu.be/G_6vo8oGHtY">Lights, Please</a> <span class="at">right at the start</span></li></ul></div></article>
+<article class="card"><img src="cast/weimert.jpg" alt="The Weimerts, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Weimerts</h3><p class="doing">A dance with a big shaggy gray dog</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/hrMEPLMY02g?t=42">Moments to Remember</a> <span class="at">at 0:43</span></li></ul></div></article>
+<article class="card"><img src="cast/linn-cole.jpg" alt="The Linn-Coles, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Linn-Coles</h3><p class="doing">A slow waltz</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=29">Christmas Night in Harlem</a> <span class="at">at 0:30</span></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=37">Every Time a Bell Rings</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/rice.jpg" alt="The Rices, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Rices</h3><p class="doing">Tossing powder snow for the kids to catch</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=32">Fezziwig’s Ball</a> <span class="at">at 0:33</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=37">Moments to Remember</a> <span class="at">at 0:38</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=30">What a Wonderful World</a> <span class="at">at 0:31</span></li></ul></div></article>
+<article class="card"><img src="cast/akhtari.jpg" alt="The Akhtaris, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Akhtaris</h3><p class="doing">Peace signs and a baby who claps</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=159">Christmas in New Orleans</a> <span class="at">at 2:40</span></li><li><a href="https://youtu.be/eEIF3kGK5oM?t=65">The Courtroom</a> <span class="at">at 1:06</span></li></ul></div></article>
+<article class="card"><img src="cast/amadio.jpg" alt="Marisa, Jordan and the baby, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Marisa, Jordan and the baby</h3><p class="doing">A small drone light show</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=29">Christmas Night in Harlem</a> <span class="at">at 0:30</span></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=37">Every Time a Bell Rings</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/bollinger.jpg" alt="John Bollinger and friends, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>John Bollinger and friends</h3><p class="doing">A conga line</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=29">Christmas Night in Harlem</a> <span class="at">at 0:30</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=42">Moments to Remember</a> <span class="at">at 0:43</span></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=37">Every Time a Bell Rings</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/mortazavi.jpg" alt="The Mortazavis, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Mortazavis</h3><p class="doing">Building a small snowman</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/hrMEPLMY02g?t=33">Moments to Remember</a> <span class="at">at 0:34</span></li></ul></div></article>
+<article class="card"><img src="cast/palma-simmons.jpg" alt="The Palma-Simmonses, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Palma-Simmonses</h3><p class="doing">Salsa</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=34">Christmas in New Orleans</a> <span class="at">at 0:35</span></li><li><a href="https://youtu.be/oSzHxDNMa0E?t=32">Home Alone</a> <span class="at">at 0:33</span></li></ul></div></article>
+<article class="card"><img src="cast/mirshahzadeh.jpg" alt="The Mirshahzadehs, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Mirshahzadehs</h3><p class="doing">A family snowball fight</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=32">Fezziwig’s Ball</a> <span class="at">at 0:33</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=37">Moments to Remember</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/cole.jpg" alt="The Coles, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Coles</h3><p class="doing">Cookies and a stack of board games</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=34">Christmas in New Orleans</a> <span class="at">at 0:35</span></li><li><a href="https://youtu.be/oSzHxDNMa0E?t=32">Home Alone</a> <span class="at">at 0:33</span></li></ul></div></article>
+<article class="card"><img src="cast/dusek.jpg" alt="Sofia Dusek and her husband, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Sofia Dusek and her husband</h3><p class="doing">Swaying arm in arm</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li></ul></div></article>
+<article class="card"><img src="cast/pierpont.jpg" alt="The Pierponts, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Pierponts</h3><p class="doing">He lifts her for a turn, then both flex</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=13">Every Time a Bell Rings</a> <span class="at">at 0:14</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=38">What a Wonderful World</a> <span class="at">at 0:39</span></li></ul></div></article>
+<article class="card"><img src="cast/gates.jpg" alt="The Gateses, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Gateses</h3><p class="doing">Carrying home the Christmas tree</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=19">Every Time a Bell Rings</a> <span class="at">at 0:20</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=70">What a Wonderful World</a> <span class="at">at 1:11</span></li></ul></div></article>
+<article class="card"><img src="cast/kalmans.jpg" alt="The Kalmans, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Kalmans</h3><p class="doing">She unwinds a string of lights from his coat</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=54">Christmas in New Orleans</a> <span class="at">at 0:55</span></li><li><a href="https://youtu.be/z76jhnmqOGo?t=96">Fezziwig’s Ball</a> <span class="at">at 1:37</span></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=37">Christmas Night in Harlem</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/daniel-brandi.jpg" alt="Daniel and Brandi, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Daniel and Brandi</h3><p class="doing">A donkey foal and a Highland cow</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=112">Fezziwig’s Ball</a> <span class="at">at 1:53</span></li><li><a href="https://youtu.be/zqgDpidWKpA?t=132">White Christmas</a> <span class="at">at 2:13</span></li></ul></div></article>
+<article class="card"><img src="cast/sprott.jpg" alt="The Sprotts, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Sprotts</h3><p class="doing">Pulling a sled with a little tree</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/z76jhnmqOGo?t=96">Fezziwig’s Ball</a> <span class="at">at 1:37</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=37">Moments to Remember</a> <span class="at">at 0:38</span></li></ul></div></article>
+<article class="card"><img src="cast/shonk.jpg" alt="The Shonks, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Shonks</h3><p class="doing">Skis on shoulders, boys tossing snow</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/y5Up_WIMhrg?t=37">Christmas Night in Harlem</a> <span class="at">at 0:38</span></li><li><a href="https://youtu.be/oSzHxDNMa0E?t=77">Home Alone</a> <span class="at">at 1:18</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=58">Moments to Remember</a> <span class="at">at 0:59</span></li></ul></div></article>
+<article class="card"><img src="cast/jackson.jpg" alt="The Jacksons, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>The Jacksons</h3><p class="doing">A mother-daughter karaoke duet</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/eEIF3kGK5oM?t=84">The Courtroom</a> <span class="at">at 1:25</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=64">What a Wonderful World</a> <span class="at">at 1:05</span></li></ul></div></article>
+<article class="card"><img src="cast/reeves.jpg" alt="Patty and Joe Reeves, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Patty and Joe Reeves</h3><p class="doing">Clinking mugs of cocoa</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/NUhbJf4lfQI?t=13">Every Time a Bell Rings</a> <span class="at">at 0:14</span></li><li><a href="https://youtu.be/RmsZD62nUck?t=64">What a Wonderful World</a> <span class="at">at 1:05</span></li></ul></div></article>
+<article class="card"><img src="cast/eiman-family.jpg" alt="Eiman’s family, drawn in the snow in front of their house" loading="lazy" width="720" height="540"><div class="body"><h3>Eiman’s family</h3><p class="doing">A Persian dance with pomegranates and roses</p><ul class="in"><li><a href="https://www.youtube.com/playlist?list=PLNxGKvLrj_7s">Feliz Navidad</a></li><li><a href="https://youtu.be/leTMrpAq01s?t=159">Christmas in New Orleans</a> <span class="at">at 2:40</span></li><li><a href="https://youtu.be/eEIF3kGK5oM?t=65">The Courtroom</a> <span class="at">at 1:06</span></li><li><a href="https://youtu.be/hrMEPLMY02g?t=66">Moments to Remember</a> <span class="at">at 1:07</span></li></ul></div></article>
+  </div>
+</section>
+
+<section id="guests">
+  <h2>Special guests</h2>
+  <p class="lede">A few Austin musicians we love got drawn into the songs.</p>
+  <ul class="guests">
+<li><b>Curtis Lee</b> <a href="https://youtu.be/B2G79-W6AGY?t=132">Winter Wonderland</a> <span class="at">(at the bandstand, 2:13)</span></li>
+<li><b>Ephraim Owens</b> <a href="https://youtu.be/leTMrpAq01s?t=112">Christmas in New Orleans</a> <span class="at">(a solo from the balcony, 1:53)</span>, <a href="https://youtu.be/y5Up_WIMhrg?t=97">Christmas Night in Harlem</a> <span class="at">(the guest soloist, 1:38)</span>, <a href="https://youtu.be/RmsZD62nUck?t=20">What a Wonderful World</a> <span class="at">(a trumpet at sunset, 0:21)</span></li>
+<li><b>D-Madness</b> <a href="https://youtu.be/leTMrpAq01s?t=122">Christmas in New Orleans</a> <span class="at">(the one-man band on the corner, 2:03)</span></li>
+<li><b>Mac McIntosh</b> <a href="https://youtu.be/y5Up_WIMhrg?t=63">Christmas Night in Harlem</a> <span class="at">(at the microphone, 1:04)</span></li>
+<li><b>Gary Clark Jr. and Jimmie Vaughan</b> <a href="https://youtu.be/yEYNv-N947g?t=80">I’ve Got My Love to Keep Me Warm</a> <span class="at">(blues under the street lamp, 1:21)</span></li>
+<li><b>Ruthie Foster</b> <a href="https://youtu.be/hrMEPLMY02g?t=124">Moments to Remember</a> <span class="at">(the night she sang, 2:05)</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p>The videos show each film on a photo of our house. In person, the pictures play in the gable above the porch and the lights on the house keep time.</p>
+  <p>Pictures painted and animated with AI from our own storyboards. The music and film dialogue belong to the artists and studios who made them, used here with love.</p>
+  <p><a href="/side-projects/">More things Charlcye made for fun</a></p>
+</footer>
+
+</div>
+</body>
+</html>

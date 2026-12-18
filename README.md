@@ -33,6 +33,7 @@ Every push to `main` triggers a deploy at
 - `ai-data-stack/` — the AI data stack builder (`data.json` holds the map; `cves.json` is generated)
 - `tools/ai-data-stack/build_cves.py` — rebuilds `cves.json` from the NVD and the CISA KEV catalog
 - `funding-signal/` — weekly funding signal pages and feed (generated, static HTML)
+- `lightshow/` — program and cast for the Christmas light show
 - `_redirects` — Cloudflare Pages redirect rules (currently just `www` → apex)
 
 ## Contact
