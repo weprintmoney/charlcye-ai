@@ -530,11 +530,10 @@ jobs:
 <h2 id="did-it-work">How to tell whether it worked</h2>
 <h3>Decide what "better" means before the first run</h3>
 <p>A weekly number moves on its own. Before you start, watch the old way for a few weeks and write down how far the number swings from one week to the next. That spread is your noise, and any gain smaller than it is luck.</p>
-<p>Then split the work in half. The agent takes one half and the old way keeps the other, in the same weeks. When something outside changes, like a vendor update or a busy news week, it hits both halves alike, so the gap between them belongs to the agent. A before-and-after comparison can't show you that.</p>
-<p>Keep a held-out set the agent never sees. If its number climbs on the work it watches and stays flat on the held-out set, it learned the test.</p>
+<p>Then build it for real, behind the caps in the rules below, with a person reviewing what it produces. Each week, read its number against that spread. A rise bigger than the normal swing is worth trusting. A smaller one isn't yet.</p>
 <p>Track a second number next to the first: how often people accept what the agent produces. An agent that moves its number by flooding you with PRs you close is failing, whatever the number says.</p>
 <p>Plant a canary in every job, a known problem it has to catch. A green run doesn't prove the agent looked. When a job misses its canary, report it as broken and fix it before you trust another quiet week.</p>
-<p>Write the stop rule down before you start. If the agent's half doesn't beat the old way by more than the normal swings, keep the old way.</p>
+<p>Write the stop rule down before you start. Pick a number of runs, and if the number hasn't moved by more than the normal swing by then, switch the agent off and keep the old way.</p>
 
 <hr />
 <h2 id="where-it-breaks">Where this breaks</h2>
