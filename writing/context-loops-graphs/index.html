@@ -50,24 +50,24 @@
 <blockquote>
 <p><strong>THE WHOLE PAPER IN FOUR LINES</strong></p>
 <ol type="1">
-<li>The project isn’t “adopt AI.” It’s externalization: getting what your experts know out of their heads and into artifacts a machine can read and enforce.</li>
-<li>Build in three levels: context, then loops, then graphs. Each one pays for itself. Skip ahead and you get answers that sound sure and are wrong.</li>
-<li>You almost certainly don’t need new infrastructure. Git, CI, and pull requests carry Levels 1–3 further than anyone expects.</li>
+<li>The project is externalization: getting what your experts know out of their heads and into artifacts a machine can read and enforce.</li>
+<li>Build in three levels: context, then loops, then graphs. Each one pays for itself, and each makes the next more accurate. Run loops on thin context and you get answers that sound sure and are wrong.</li>
+<li>Start with the infrastructure you have. We ran all three levels on git, CI, and pull requests.</li>
 <li>The human never leaves. They move up: from doing the work to owning the criteria that judge it.</li>
 </ol>
 </blockquote>
 <hr />
 <h2 id="who-this-is-for">Who this is for</h2>
-<p>You run, or work at, a company of five to fifty people, and you suspect AI could be doing more for you than autocomplete and a chat window. This paper is the build order. I wrote it from inside a seed-stage infrastructure startup where we built this system level by level, and I’ve kept only what generalizes.</p>
-<p>Read it as an executive deciding what to fund, or as the engineer who’ll build it. There’s a third option, and it’s the one I’d actually recommend: hand this paper to your own Claude, point it at your repositories and your tools, and ask it to inventory your company against the checklists here and build the equivalent for your context. Every section ends with the artifacts required and a readiness gate, specifically so an agent can execute against it.</p>
+<p>You run, or work at, a company of five to fifty people, and you suspect AI could be doing more for you than autocomplete and a chat window. This paper is the build order. I wrote it from inside a seed-stage infrastructure startup where we built this system level by level. The examples all come from that one company: ours.</p>
+<p>Read it as an executive deciding what to fund, or as the engineer who’ll build it. There’s a third option: hand this paper to your own Claude, point it at your repositories and your tools, and ask it to inventory your company against the checklists here and build the equivalent for your context. Every section ends with the artifacts required and a readiness gate, written so an agent can work through them. Treat that path as a design to try. The checklists come from our build, and an agent applying them to your company should stop for a person at every gate.</p>
 <hr />
 <h2 id="step-0-the-problem-you-actually-have">Step 0 · The problem you actually have</h2>
-<p>At a small company, expertise is concentrated by design. One person owns positioning. One owns the core engine. One owns QA strategy. One owns the sales motion. That concentration is how specialized things get built. But it also means every question, every review, every triage routes through the same few heads, and those heads spend most of their hours on work that wouldn’t need their specific expertise if that expertise were written down somewhere a machine could read it.</p>
-<p>Meanwhile, frontier models are already capable of a large share of that routed work. The bottleneck isn’t model intelligence. The bottleneck is that your company’s knowledge lives in people’s heads, chat scrollback, meeting recordings nobody rewatches, and a wiki that was last accurate two reorgs ago. A model with no access to your truth produces confident, generic, wrong answers. The same model with organized access to your truth produces work you’d sign.</p>
+<p>At a small company, expertise is concentrated by design. One person owns positioning. One owns the core engine. One owns QA strategy. One owns the sales motion. That concentration is how specialized things get built. But it also means every question, every review, every triage routes through the same few heads, and at our company a lot of those people’s hours went to work that wouldn’t have needed their specific expertise if it had been written down somewhere a machine could read it.</p>
+<p>Meanwhile, when we tried current models on that routed work, they could draft much of it once they had our documents to work from. So what holds them back? Your company’s knowledge lives in people’s heads, chat scrollback, meeting recordings nobody rewatches, and a wiki that was last accurate two reorgs ago. A model with no access to your truth produces confident, generic, wrong answers. The same model with organized access to your truth produces work you’d sign.</p>
 <blockquote>
-<p>So the project is not “adopt AI.” The project is <strong>externalization</strong>: moving what your experts know out of their heads and into artifacts (documents, rubrics, checks, pipelines) that both humans and models can read, and that machines can enforce. Everything in this paper is a variation on that one move.</p>
+<p>That gap is what <strong>externalization</strong>, the first line of this paper, closes. Everything below is a variation on that one move.</p>
 </blockquote>
-<p>The other thing to know at step 0: don’t attempt this as a big-bang transformation. The levels below build on each other, and each one produces value on its own. Teams that skip ahead often build impressive demos that quietly give wrong answers, because the layer underneath was never laid.</p>
+<p>The other thing to know at step 0: don’t attempt this as a big-bang transformation. The levels below build on each other, and each one produces value on its own. A loop built on thin context can make a convincing demo and still give wrong answers, because it has no authoritative document to check its drafts against.</p>
 <h2 id="the-three-level-model">The three-level model</h2>
 <table>
 <colgroup>
@@ -89,13 +89,13 @@
 <td><strong>1 · Context management</strong></td>
 <td>A single source of truth (SSOT): one shared place where the company’s current, approved answers live. The AI can navigate it, and automated checks keep it accurate</td>
 <td>Company Q&amp;A from policies and playbooks; meeting notes with action items; dashboards and digests built from current information</td>
-<td>An organized SSOT; hooks and rules that keep it clean; possibly a vector database at large corpus scale</td>
+<td>An organized SSOT; hooks that keep it clean; possibly a vector database at large corpus scale</td>
 </tr>
 <tr>
 <td><strong>2 · Loops</strong></td>
 <td>Draft → evaluate against explicit criteria → revise → repeat until it passes or escalates</td>
 <td>Outbound that meets your messaging standards; support replies verified before a human sees them; code written until tests pass</td>
-<td>A goal, the context from Level 1, and a checker (tests, a rubric, or a judge) so the loop knows when to stop</td>
+<td>A goal, the context from Level 1, and a check that tells the loop when to stop: tests, or a judge that scores drafts against a rubric</td>
 </tr>
 <tr>
 <td><strong>3 · Graphs</strong></td>
@@ -105,7 +105,7 @@
 </tr>
 </tbody>
 </table>
-<p>Each level is a prerequisite for the next. That’s not a purity rule; it’s a description of what breaks when you skip.</p>
+<p>Each level makes the next one more accurate and easier to trust. You can run a loop before your context layer is finished, and we did. It just has less to check against, so it gets more wrong.</p>
 <hr />
 <h2 id="simple-context-management">1 · Simple context management</h2>
 <h3 id="what-we-built">What we built</h3>
@@ -113,32 +113,32 @@
 <p>The pieces that made it work, in the order they mattered:</p>
 <p><strong>Index briefs, not encyclopedias.</strong> Every folder carries a short index file that says what lives here, what each document is for, and where to go next. An agent (or a new hire) gets from the root to the right document in three hops. If it can’t, fix the index rather than the query. Methodology goes in dedicated documents; indexes stay short enough to load into a model’s context on every session.</p>
 <p><strong>Frontmatter on every document.</strong> Title, one-line description, a single accountable owner, a status (draft → review → approved → archived), and a last-reviewed date. It can look like paperwork. In practice it’s the foundation for almost everything in Levels 2 and 3. You can’t automate freshness, routing, or knowledge-graph construction on documents that don’t declare who owns them and when they were last true.</p>
-<p><strong>Hooks and rules: automated checks written by the AI itself.</strong> A hook blocks files with inconsistent naming. A hook blocks direct pushes to main, so everything flows through review. A check fails any new document that doesn’t declare an owner. A rule requires that adding or renaming a file updates the folder’s index. None of these took meaningful engineering effort; we asked the AI to write its own guardrails, and it did.</p>
+<p><strong>Hooks: automated checks the AI wrote.</strong> A hook is a check that runs on every commit or in CI and blocks the change if it fails. One hook blocks files with inconsistent naming. One blocks direct pushes to main, so everything flows through review. One fails any new document that doesn’t declare an owner. One requires that adding or renaming a file updates the folder’s index. We asked the AI to write these hooks, and each one went through the same pull-request review as any other change.</p>
 <p><strong>A team-memory convention.</strong> Knowledge an individual’s AI session learns that the whole team should inherit gets written to a shared memory directory, with a hook that forces every save to declare why it’s team-relevant. Personal context stays personal; team context compounds.</p>
 <h3 id="what-it-unlocked">What it unlocked</h3>
 <p>Immediately: any teammate could ask the AI a question about positioning, pricing, process, or product and get an answer grounded in the current approved documents, with the AI citing which document it read. Meeting capture became a pipeline instead of a chore. Weekly digests of competitive signals, security advisories and industry updates started arriving assembled from sources plus our own context, rather than from someone’s memory of both.</p>
 <blockquote>
-<p><strong>You’d think a human maintains the wiki.</strong> Nobody has to. Every document declares an owner and a last-reviewed date, and CI pings the owner when a document downstream of a change goes stale. Freshness is a notification someone responds to, not a virtue someone must possess.</p>
+<p><strong>You’d think a human maintains the wiki.</strong> Nobody has to. Every document declares an owner and a last-reviewed date, and CI pings the owner when a document downstream of a change goes stale. Freshness becomes a notification someone answers, so nobody has to remember to keep things current.</p>
 </blockquote>
 <blockquote>
-<p><strong>Folder indexes stay current on their own.</strong> A rule fires whenever a file is added or renamed: update the index or the change doesn’t land. The map and the territory can’t drift apart.</p>
+<p><strong>A hook keeps folder indexes current.</strong> It fires whenever a file is added or renamed: update the index or the change doesn’t land. A renamed or added file can’t land while the index still points at the old one.</p>
 </blockquote>
 <blockquote>
-<p><strong>Meeting notes run on a schedule.</strong> Transcripts sync daily from the meeting-notes tool into the SSOT, get summarized into decisions and action items, and are filed with frontmatter before anyone asks.</p>
+<p><strong>Meeting notes run on a schedule.</strong> A daily job syncs transcripts from the meeting-notes tool into the SSOT, summarizes them into decisions and action items, and files them with frontmatter before anyone asks.</p>
 </blockquote>
 <h3 id="the-human-automation-split">The human / automation split</h3>
 <p><strong>Genuinely human:</strong> deciding the domain taxonomy, arbitrating what’s true when documents conflict, and naming owners. These are judgment calls about your business, and no model should make them for you.</p>
-<p><strong>Automated, including the part everyone dreads:</strong> populating the thing. You don’t sit your experts down to write documentation from scratch. You mine what they’ve already produced. Meeting transcripts contain your positioning debates and their resolutions. Pull-request comment history contains your senior engineers’ actual review standards, stated one correction at a time. Existing architecture decisions, sales calls, and support threads contain most of the rest. The AI drafts documents from that corpus; humans review and approve. Curation is human. Transcription of expertise, it turns out, mostly isn’t.</p>
+<p><strong>Automated, including the part everyone dreads:</strong> populating the thing. You don’t sit your experts down to write documentation from scratch. You mine what they’ve already produced. Meeting transcripts contain your positioning debates and their resolutions. Pull-request comment history contains your senior engineers’ actual review standards, stated one correction at a time. Existing architecture decisions, sales calls, and support threads contain most of the rest. The AI drafts documents from that corpus; humans review and approve. Humans curate; the AI drafts most of the documents from that material.</p>
 <h3 id="the-lesson-we-learned-about-ordering">The lesson we learned about ordering</h3>
-<p>I’ll be honest: we didn’t do this first. Our first automations were monitoring loops. They came before the formal context layer, and they worked. But every one of them got easier to build, easier to trust, and noticeably more accurate once the SSOT existed, because the loops finally had something authoritative to check against. Everyone feels the pull to skip to the exciting part. Start with context anyway. It’s the layer that makes every subsequent layer compound.</p>
-<p>One more note: if your corpus is genuinely large or carries complicated relationships, you may need a specialized retrieval store (a vector database) under this layer. Exhaust organization first. Most sub-fifty-person companies discover their “search problem” was actually a “nobody assigned owners” problem.</p>
+<p>We didn’t do this first. Our first automations were monitoring loops. They came before the formal context layer, and they worked. But every one of them got easier to build, easier to trust, and noticeably more accurate once the SSOT existed, because the loops finally had something authoritative to check against. So the order is about where each level pays off most. Loops can run before the context layer exists; they get more accurate and easier to trust once it does. If you can choose, start with context.</p>
+<p>One more note: if your corpus is genuinely large or carries complicated relationships, you may need a specialized retrieval store (a vector database) under this layer. Exhaust organization first. Before you buy one, check whether the documents that come back wrong have owners and current review dates. A missing owner can look a lot like a search problem.</p>
 <h3 id="required-artifacts">Required artifacts</h3>
 <ul>
 <li>A repository (or equivalently governed store) with a clear domain taxonomy</li>
 <li>An index brief per folder</li>
 <li>A frontmatter schema: title, description, owner, status, last-reviewed</li>
 <li>Hooks: naming enforcement, no-direct-push, owner-required</li>
-<li>A rule tying file changes to index updates</li>
+<li>A hook tying file changes to index updates</li>
 <li>A team-memory convention with a team-vs-personal gate</li>
 </ul>
 <blockquote>
@@ -146,17 +146,17 @@
 </blockquote>
 <hr />
 <h2 id="loops">2 · Loops</h2>
-<p>A loop is the simplest autonomous structure worth having: generate a draft, evaluate it against explicit criteria, revise, and repeat until it passes, or escalate to a human when it can’t. The entire trick is the middle step.</p>
-<p><strong>A loop needs a checker. Without one, it keeps producing drafts and has no way to tell which ones are good.</strong></p>
+<p>The loop in the table above is the simplest autonomous structure worth having, and the whole trick is the evaluate step. How does a loop know a draft is good enough?</p>
+<p><strong>A loop needs a check. Without one, it keeps producing drafts and has no way to tell which ones are good.</strong></p>
 <h3 id="start-with-read-only-loops">Start with read-only loops</h3>
 <p>The cheapest loops don’t generate anything customer-facing. They watch. Scheduled agents that scan for competitor moves, security advisories, regulatory changes, and platform updates, then assemble digests grounded in your SSOT (“here’s what changed, and here’s what it means given our positioning”). These are low-risk and immediately useful. More important, they teach your team to trust scheduled autonomous work before anything is on the line.</p>
 <h3 id="then-build-the-real-pattern-rubric-gated-generation">Then build the real pattern: rubric-gated generation</h3>
-<p>Our fullest example is an outbound sales pipeline. The generation side researches a prospect and drafts personalized outreach. Standing between drafts and the outside world are two blind evaluators: a qualifier that scores each lead against a rubric of roughly two dozen weighted criteria derived from our ideal customer profile (ICP), and a copy evaluator that scores each draft against a similar-sized rubric derived from our messaging and brand-voice documents. Pass thresholds are numeric. FAIL means blocked. And the system is fail-closed: if the evaluator produces no verdict at all, the pipeline stops. Silence is never consent.</p>
+<p>Our fullest example is an outbound sales pipeline. The generation side researches a prospect and drafts personalized outreach. Standing between drafts and the outside world are two judges. Each runs in a fresh session that never sees the drafting agent’s reasoning, only its output. A qualifier judge scores each lead against a rubric of weighted criteria derived from our ideal customer profile (ICP). A copy judge scores each draft against a rubric derived from our messaging and brand-voice documents. Pass thresholds are numeric. FAIL means blocked. And the pipeline is fail-closed: if a judge produces no verdict at all, the pipeline stops. Silence is never consent.</p>
 <blockquote>
 <p>Notice what the rubrics are: your head of sales’s judgment and your positioning lead’s taste, externalized into criteria a machine applies uniformly at any hour. The expert didn’t get replaced. The expert got compiled.</p>
 </blockquote>
 <h3 id="the-safeguards-that-make-loops-production-grade">The safeguards that make loops production-grade</h3>
-<p>This is the most transferable content in this paper, because it’s the layer most teams skip.</p>
+<p>These are the parts of our build that depend least on what we sell, so they’re the easiest to carry to another company.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -171,11 +171,11 @@
 <tbody>
 <tr>
 <td><strong>Regression-test your judges</strong></td>
-<td>An LLM evaluator is a prompt, and prompts drift when edited. Keep a golden set (historical examples with known correct verdicts) and re-run the judge against it on every change and on a schedule. A verdict flip halts the loop’s authority until a human looks.</td>
+<td>An LLM judge is a prompt, and prompts drift when edited. Keep a golden set (historical examples with known correct verdicts) and re-run the judge against it on every change and on a schedule. A verdict flip halts the loop’s authority until a human looks.</td>
 </tr>
 <tr>
 <td><strong>Treat silence as an alarm</strong></td>
-<td>A heartbeat checks that scheduled work actually produced output. A pipeline that fails loudly is annoying; one that fails silently is dangerous.</td>
+<td>A heartbeat check confirms that scheduled work actually produced output, and pages the owner when it didn’t. A pipeline that fails loudly is annoying; one that fails silently is dangerous.</td>
 </tr>
 <tr>
 <td><strong>Cite or omit</strong></td>
@@ -183,7 +183,7 @@
 </tr>
 <tr>
 <td><strong>Score your own confidence</strong></td>
-<td>Where the system infers rather than knows (say, guessing a prospect’s technical stack), each inference carries a confidence score. Above threshold, assert it; below, the draft phrases it as a question. The system knows what it doesn’t know, visibly.</td>
+<td>Where an agent infers rather than finds a fact (say, guessing a prospect’s technical stack), each inference carries a confidence score. Above threshold, the agent asserts it; below, the draft phrases it as a question. A reader can see which claims were inferred, with the score beside each one.</td>
 </tr>
 <tr>
 <td><strong>Scan everything you scrape</strong></td>
@@ -200,13 +200,13 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>You’d think a human notices when the judge goes soft.</strong> The golden set notices first. Edit an evaluator’s prompt and the fixtures re-run automatically; if yesterday’s FAIL becomes today’s PASS, the change is frozen before it judges anything real.</p>
+<p><strong>You’d think a human notices when the judge goes soft.</strong> A CI job catches it first. Edit a judge’s prompt and CI re-runs the judge against the golden set; if yesterday’s FAIL becomes today’s PASS, the job blocks the change before the judge scores anything real.</p>
 </blockquote>
 <blockquote>
-<p><strong>A stopped pipeline raises its own alarm.</strong> The heartbeat treats absence of output as an alert. Nobody discovers a dead cron job long after the damage is done, because the silence itself pages someone.</p>
+<p><strong>A stopped pipeline still sets off an alarm.</strong> The heartbeat check treats missing output as an alert and pages the pipeline’s owner. So nobody discovers a dead cron job long after the damage is done.</p>
 </blockquote>
 <blockquote>
-<p><strong>Rubric maintenance is a scheduled loop.</strong> The system mines the edits humans made before approving drafts, finds the patterns, and files evidence-backed rubric-change proposals for human review. The criteria improve from observed corrections, so nobody has to notice the drift themselves.</p>
+<p><strong>Rubric maintenance is a scheduled loop.</strong> A scheduled job mines the edits humans made before approving drafts, finds the patterns, and files evidence-backed rubric-change proposals for human review. The criteria improve from observed corrections, so nobody has to notice the drift themselves.</p>
 </blockquote>
 <h3 id="the-human-automation-split-1">The human / automation split</h3>
 <p><strong>Genuinely human:</strong> writing the first version of each rubric (that’s the expertise-externalization act itself), calibrating thresholds against early outputs, and approving what ships. <strong>Automated:</strong> the judging, the revision loop, the regression-testing of the judges, and even the proposal of rubric improvements. Humans approve changes to the criteria; they no longer have to be the ones who detect that the criteria need changing.</p>
@@ -215,7 +215,7 @@
 <li>A goal per loop, written down</li>
 <li>Rubrics with numeric thresholds, derived from your SSOT documents (ICP, messaging, engineering standards)</li>
 <li>Golden-set fixtures with known verdicts</li>
-<li>Guardrail config: suppression lists, caps, kill switch, escalation channel</li>
+<li>Guardrails, meaning hard limits on what agents may do outside the repository: suppression lists, send caps, a kill switch, and an escalation channel</li>
 <li>Injection scanning on external content; provenance on agent output</li>
 </ul>
 <blockquote>
@@ -225,39 +225,39 @@
 <h2 id="graphs">3 · Graphs</h2>
 <p>A graph is what you build when one loop’s output is another’s input, stages need explicit handoffs, several agents share run state, and some edges route through a human for approval. The canonical use cases: a multi-stage pipeline (research → qualify → draft → evaluate → approve → deliver), a coding harness (ticket → spec → implement → review → judge → merge), anything with an arbiter or an approval branch.</p>
 <h3 id="the-insight-that-saved-us-the-most-you-may-not-need-a-graph-framework">The insight that saved us the most: you may not need a graph framework</h3>
-<p>The standard advice is to reach for a stateful orchestrator (LangGraph or similar), and that advice is right eventually. But we carried a full multi-stage outbound pipeline and an entire autonomous coding harness on infrastructure every startup already has: <strong>CI as the orchestrator, git as the state store, and pull requests as both the handoff mechanism and the approval gate.</strong></p>
-<p>It works because the primitives map cleanly. Each stage is a workflow. Shared run state is files in the repository. Every stage’s output is inspectable, diffable, and versioned by default. A handoff is a commit that triggers the next stage. A human approval branch is a pull request that a person must merge. Concurrent writers use read-hash, write, rebase-and-retry, which resolves conflicts mechanically. And you inherit for free the things orchestration frameworks make you build: audit history, rollback, access control, and a review UI your whole team already knows.</p>
-<p>Adopt a dedicated orchestrator, a memory layer, or a graph database when you see this breaking (state files contending too hard, queries spanning too many hops, latency that matters), not because a diagram suggested you’d need one. And when accuracy degrades, check whether it’s a context problem before it’s a tooling problem. It usually is.</p>
+<p>Do you need a graph framework for this? Stateful orchestrators like LangGraph exist for exactly this job, and at some scale you’ll want one. But we carried a full multi-stage outbound pipeline and an entire autonomous coding harness on infrastructure every startup already has: <strong>CI as the orchestrator, git as the state store, and pull requests as both the handoff mechanism and the approval gate.</strong> The template and skeletons are in the repository linked at the end.</p>
+<p>It works because the primitives map cleanly. Each stage is a workflow. Shared run state is files in the repository. Every stage’s output is inspectable, diffable, and versioned by default. A handoff is a commit that triggers the next stage. A human approval branch is a pull request that a person must merge. When two stages write the same file at once, the second write is retried on top of the latest version, so neither overwrites the other. A true content conflict, where both changed the same lines, still fails and alerts a person. And you inherit for free the things orchestration frameworks make you build: audit history, rollback, access control, and a review UI your whole team already knows.</p>
+<p>Adopt a dedicated orchestrator, a vector database, or a graph database when you see this breaking (state files contending too hard, queries spanning too many hops, latency that matters), not because a diagram suggested you’d need one. And when accuracy degrades, check whether it’s a context problem before it’s a tooling problem. In our build, it usually was.</p>
 <h3 id="case-one-the-outbound-pipeline-now-as-a-graph">Case one · The outbound pipeline, now as a graph</h3>
 <p><code>crawl → deduplicate → pre-filter → enrich → infer stack → qualifier gate → draft → copy gate → human approval (PR) → send → monitor replies</code></p>
-<p>The Level 2 loops became stages. Shared state lives in files each stage reads and writes; hard guardrails (send caps, suppression, region routing, the kill switch) live in code, not in prompts, because anything that must never happen shouldn’t depend on a model’s mood.</p>
+<p>The Level 2 loops became stages. Shared state lives in files each stage reads and writes; guardrails (send caps, suppression, region routing, the kill switch) live in code, because anything that must never happen shouldn’t depend on a model’s mood.</p>
 <h3 id="case-two-the-coding-harness">Case two · The coding harness</h3>
 <p>The most ambitious graph turns labeled backlog tickets into reviewed pull requests. Here’s a sketch. The companion paper, <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, details it end to end, including a phase-by-phase implementation sequence and a worksheet your own AI can fill in against your codebase:</p>
 <p><strong>Terminus documents.</strong> A terminus document is the last word on its topic: the owned reference that every other document and check defers to. The harness reads and enforces a small set of them: the API contract, system invariants, performance budgets, a mandatory spec template, and operational guardrails. These are the engineering equivalent of the sales rubrics: senior judgment, compiled.</p>
-<p><strong>A knowledge graph.</strong> Compiled from the frontmatter your documents already carry: decisions, components, requirements, incidents, and the dependency edges between them. When a decision changes, staleness propagates along the edges and flags every downstream document.</p>
-<p><strong>The pipeline.</strong> Ticket intake → spec drafted against the template → implementation → two independent fresh-context reviews → an LLM judge scoring the diff against the spec and a rubric mined from your senior engineers’ historical review comments, itself regression-tested against a golden set of past pull requests.</p>
-<p><strong>An earned-autonomy ladder.</strong> Every class of work starts at level zero: the system proposes, humans approve everything. A work-class earns reduced oversight only through a clean track record (consecutive approved merges, high judge agreement, no incidents), and demotion on failure is automatic. Autonomy is a per-category privilege the system earns, never a switch someone flips.</p>
-<p><strong>A memory-refresh loop (“dreaming”).</strong> On a schedule, miners re-read session transcripts, review deltas, and document drift, and propose memory and rubric updates. Nothing is proposed without several independent observations behind it, and a person reviews everything before it merges.</p>
-<p><strong>Release intelligence.</strong> When a release ships, an agent scores what’s in it against the ICP and messaging documents from Level 1 and proposes marketing and documentation tickets for the features worth talking about. The scoring anchors to your target ICP definition rather than your current customer list. An early-stage customer base is small and not yet statistically representative of the market you’re building for, so the written ICP is the reference, rather than the anecdote.</p>
+<p><strong>A knowledge graph.</strong> Compiled from the frontmatter your documents already carry: decisions, components, requirements, incidents, and the dependency edges between them. When a decision changes, a propagation job walks the edges and flags every downstream document as stale.</p>
+<p><strong>The pipeline.</strong> Ticket intake → spec drafted against the template → implementation → two independent fresh-context reviews → a judge scoring the diff against the spec and a rubric mined from your senior engineers’ historical review comments, itself regression-tested against a golden set of past pull requests.</p>
+<p><strong>An autonomy ladder.</strong> Every class of work starts on the bottom rung: agents propose, humans approve everything. A work-class earns reduced oversight only through a clean track record (consecutive approved merges, high judge agreement, no incidents), and a failure moves it down a rung automatically. Each work-class earns its autonomy separately, and nobody can grant it with a switch.</p>
+<p><strong>A refresh loop.</strong> On a schedule, mining jobs re-read session transcripts, review deltas, and document drift, and propose updates to team memory and rubrics. Nothing is proposed without several independent observations behind it, and a person reviews everything before it merges.</p>
+<p><strong>Release scoring.</strong> When a release ships, an agent scores what’s in it against the ICP and messaging documents from Level 1 and proposes marketing and documentation tickets for the features worth talking about. The scoring anchors to your target ICP definition rather than your current customer list. An early-stage customer base is small and not yet statistically representative of the market you’re building for, so the written ICP is the reference, rather than the anecdote.</p>
 <blockquote>
-<p><strong>You’d think a PM reads every release to find the marketable bits.</strong> The release scores itself. Each shipped change is evaluated against the ICP and messaging house, and the market-worthy ones arrive as proposed tickets with the scoring attached, for a human to promote or dismiss.</p>
+<p><strong>You’d think a PM reads every release to find the marketable bits.</strong> A scoring agent reads it first. It scores each shipped change against the ICP and messaging documents and files the market-worthy ones as proposed tickets with the scores attached, for a human to promote or dismiss.</p>
 </blockquote>
 <blockquote>
-<p><strong>The graph finds every document a decision invalidated.</strong> Change a decision node and staleness propagates along dependency edges; every affected document gets flagged with a reason, and its owner gets pinged.</p>
+<p><strong>A propagation job finds every document a decision invalidated.</strong> Change a decision node and the job walks the dependency edges, flags each affected document with a reason, and pings its owner.</p>
 </blockquote>
 <blockquote>
-<p><strong>The system proposes its own improvements.</strong> It files proposals mined from what reviewers corrected, where sessions failed, and which documents drifted, each carrying the evidence that motivated it. Humans spend their attention approving or rejecting, not detecting.</p>
+<p><strong>The refresh loop proposes improvements to the system.</strong> It files proposals mined from what reviewers corrected, where sessions failed, and which documents drifted, each carrying the evidence that motivated it. Humans spend their attention approving or rejecting, not detecting.</p>
 </blockquote>
 <h3 id="the-human-automation-split-2">The human / automation split</h3>
-<p><strong>Genuinely human:</strong> authoring the terminus documents (the invariants, the guardrails, the spec template) and every approval on the trust ladder. <strong>Automated:</strong> the graph is compiled from documents the team already writes; staleness propagates mechanically; and the refresh loop mines what your experts already said and corrected in transcripts, review comments and decision records, rather than asking them to write documentation from scratch. Externalizing an expert mostly means listening to them systematically, not scheduling them for writing duty.</p>
+<p><strong>Genuinely human:</strong> authoring the terminus documents (the invariants, the guardrails, the spec template) and every approval on the autonomy ladder. <strong>Automated:</strong> a build job compiles the graph from documents the team already writes; the propagation job flags stale documents; and the refresh loop mines what your experts already said and corrected in transcripts, review comments and decision records, rather than asking them to write documentation from scratch. Externalizing an expert mostly means listening to them systematically, not scheduling them for writing duty.</p>
 <h3 id="required-artifacts-2">Required artifacts</h3>
 <ul>
 <li>Terminus documents: contract, invariants, budgets, spec template, operational guardrails, each with one accountable owner</li>
 <li>A knowledge graph compiled from document frontmatter, with staleness propagation wired to owner notifications</li>
 <li>Judges with golden sets for every gate, inherited from Level 2 discipline</li>
-<li>An autonomy ledger: per-work-class trust levels, promotion criteria, automatic demotion</li>
-<li>Hard guardrails in code, not prompts: caps, suppression, kill switch, cost ceiling</li>
-<li>A scheduled memory-refresh loop with an evidence bar and human review on every proposal</li>
+<li>An autonomy ladder, written down: per-work-class rungs, promotion criteria, automatic demotion</li>
+<li>Guardrails enforced in code: caps, suppression, kill switch, cost ceiling</li>
+<li>A scheduled refresh loop with an evidence bar and human review on every proposal</li>
 </ul>
 <blockquote>
 <p><strong>THE GATE AT THIS LEVEL POINTS INWARD.</strong> Autonomy expands one work-class at a time, only on a clean track record, and contracts automatically on failure. There is no level four where the humans leave.</p>
@@ -278,7 +278,7 @@
 <tbody>
 <tr>
 <td>The AI gives confident answers that contradict your current pricing, positioning, or API</td>
-<td>Level 1 needs more work. The model can only be as right as what it reads, so fix the SSOT first.</td>
+<td>Level 1 needs more work. On facts specific to your company, the model has only the documents it’s given, so fix the SSOT first.</td>
 </tr>
 <tr>
 <td>Your loop’s rubric references documents that don’t exist or that nobody owns</td>
@@ -298,18 +298,18 @@
 </tr>
 <tr>
 <td>An agent acted on scraped web content in a way that surprised you</td>
-<td>Injection scanning is missing. That’s a Level 2 safeguard, not a nice-to-have.</td>
+<td>Injection scanning is missing. Add it before going further; it’s a required Level 2 safeguard.</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="what-happens-to-jobs">What happens to jobs</h2>
-<p>Address this head-on, because your team is already wondering, and unspoken fear kills adoption faster than any technical failure.</p>
-<p>The version of adoption this paper describes doesn’t collapse the org chart. It sharpens it. Every role that was already in productive tension with another (sales and positioning, engineering and QA, PM and delivery) becomes more load-bearing, not less. The tension is where product intent gets made explicit: someone has to decide what “good” means, and the roles that argue with each other are the mechanism the org uses to reach that decision. Remove the tension and the org doesn’t get faster. It starts producing work that sounds sure and is wrong, without noticing. A plan that quietly treats marketing, PM, and sales as obsolete may look good in a demo, but it won’t hold up in real use.</p>
-<p>Nothing in this system removes the human from the loop; it moves the human up the loop. The salesperson stops writing every email and starts owning the rubric that judges every email. The senior engineer stops reviewing every pull request line-by-line and starts authoring the invariants and spec templates that constrain thousands of future changes. The QA lead stops executing test passes and starts pressure-testing the harness that runs them continuously. In every case the expert’s judgment reaches further than their hours ever could. That’s leverage, not displacement.</p>
-<p>It also creates real, market-legible work: someone stewards the harness, someone owns evaluation quality, someone builds the platform that decides what ships. Under older titles like “tooling” or “QA,” these can read as demotions. Named accurately, as AI platform engineer or evaluation engineer, they’re some of the fastest-growing roles in the industry, and the work genuinely is the interesting part of the system.</p>
+<p>Address this head-on, because your team is already wondering, and people who are quietly worried about their jobs hold back from trying the tools.</p>
+<p>The version of adoption this paper describes sharpens the org chart. Every role that was already in productive tension with another (sales and positioning, engineering and QA, PM and delivery) carries more weight than before. That tension is where product intent gets made explicit: someone has to decide what “good” means, and the roles that argue with each other are the mechanism the org uses to reach that decision. Automate one side of that argument away and nobody is left to say “that’s wrong” before the work ships. Confident mistakes go out unchallenged. A plan that quietly treats marketing, PM, and sales as obsolete may look good in a demo, but it won’t hold up in real use.</p>
+<p>This system moves the human up the loop. The salesperson stops writing every email and starts owning the rubric that judges every email. The senior engineer stops reviewing every pull request line-by-line and starts authoring the invariants and spec templates that constrain thousands of future changes. The QA lead stops executing test passes and starts pressure-testing the harness that runs them continuously. In each of them, the expert’s judgment gets applied to more work than they could review by hand.</p>
+<p>It also creates market-legible work: someone stewards the harness, someone owns evaluation quality, someone builds the platform that decides what ships. Titles like “tooling” or “QA” describe the old task list and miss what these people now do: decide what the system treats as good. Call the roles what they do, AI platform engineer or evaluation engineer, and they read as the senior jobs they are.</p>
 <blockquote>
-<p>The approval gates are not training wheels to be removed on a schedule. They’re the permanent architecture: autonomy is earned per category of work, monitored continuously, and revoked automatically on failure. The humans aren’t in the loop as a courtesy. They’re in the loop as the design.</p>
+<p>The approval gates are permanent architecture: autonomy is earned per category of work, monitored continuously, and revoked automatically on failure. The humans are in the loop by design.</p>
 </blockquote>
 <h2 id="the-human-automation-boundary-summarized">The human / automation boundary, summarized</h2>
 <table>
@@ -341,7 +341,7 @@
 <td>Judging, revising, and regression-testing the judges</td>
 </tr>
 <tr>
-<td>Every approval on the trust ladder</td>
+<td>Every approval on the autonomy ladder</td>
 <td>Rubric-improvement proposals mined from human edits</td>
 </tr>
 <tr>
@@ -354,7 +354,7 @@
 </tr>
 </tbody>
 </table>
-<p>Two cost rules that belong at the start, not the end: set an API spending ceiling with a hard stop in the same change that stands up your first scheduled agent. Budget the system before it budgets you. And audit your skills and prompts for usage, because context loaded on every session costs tokens whether or not it’s ever used; unused expertise should be retired, not hoarded.</p>
+<p>Two cost rules that belong at the start, not the end: set an API spending ceiling with a hard stop in the same change that stands up your first scheduled agent. Budget the system before it budgets you. And audit your skills and prompts for usage, because context loaded on every session costs tokens whether or not it’s ever used; retire the expertise nobody uses.</p>
 <hr />
 <h2 id="hand-this-to-your-own-claude">Hand this to your own Claude</h2>
 <p>If you’ve read this far as a human: the ask is smaller than it looks. Levels 1 and 2 require no tools beyond what you already run: a git host, CI, and a frontier model. Level 3 requires discipline more than infrastructure.</p>
@@ -368,7 +368,7 @@
 </ol>
 <p>Stop at each readiness gate and get explicit human confirmation before proceeding. The companion implementation paper, <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, provides the full phase-by-phase sequence and a customization worksheet designed for exactly this use.</p>
 </blockquote>
-<p>The system you’ll end up with isn’t an AI that replaced your team. It’s your team’s judgment, running continuously, with your experts finally free to spend their hours on the problems that actually require them.</p>
+<p>The system you’ll end up with is your team’s judgment, running continuously, with your experts finally free to spend their hours on the problems that actually require them.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
 <p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>

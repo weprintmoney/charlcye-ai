@@ -54,16 +54,20 @@
 <blockquote>
 <p><strong>THE WHOLE PAPER IN FOUR LINES</strong></p>
 <ol type="1">
-<li>Most of a team's operating work is watching for change, writing it up, and checking the write-up is still true. Split it into four roles: monitors, writers, checkers, and you.</li>
-<li>Every role runs as a GitHub Actions job and every result is an issue, a PR or a commit. You review agent work the way you review a teammate's, using tools your team already has.</li>
-<li>Scripts block merges. Models only draft and advise. A person merges, or doesn't.</li>
-<li>Adopt one role at a time. Each pays for itself without the next. Most teams should run the first three for a month before letting a writer touch code.</li>
+<li>Most of a team's operating work is watching for change, writing it up, and checking the write-up is still true. Split it into four roles. Monitors watch, writers draft, checkers gate, and you decide. Then point them at a job, meaning an outcome you already track, with a number that tells you whether it's working.</li>
+<li>Every role runs as a GitHub Actions workflow, and every result is an issue, a PR or a commit. You review agent work the way you review a teammate's, using tools your team already has.</li>
+<li>Only scripts can block a merge. Models draft and advise. A person merges everything a model writes, and the only automatic merges are small dependency patches that pass every check, after a person has switched that on.</li>
+<li>Adopt one step at a time. Each step gives you something on its own, from PRs that fail on broken doc links to a weekly report on one number you care about. Run the first three for a month before you let a writer touch code.</li>
 </ol>
 </blockquote>
 <hr />
 <h2 id="who-this-is-for">Who this is for</h2>
 <p>You're on a dev team, or you run one, and you've seen agents write code but you haven't seen them run a process. This is the picture version of the two longer papers. <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> explains why the levels go in the order they do; <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a> names every workflow and gate. Read this one first, then go to whichever of those matches the step you're on.</p>
-<p>The pattern comes from a ten-person software company, where it runs engineering, product research, market watching and outbound sales. Your sources will differ. The four roles stay the same.</p>
+<p>I built this at the ten-person software company where I work, and it now runs engineering, product research, market watching and outbound sales there. Your sources will differ. The four roles stay the same.</p>
+<p>Three words do a lot of work on this page, so here's what I mean by each. A <em>script</em> is plain code that does the same thing every run. A <em>model</em> is the AI itself, and its answer can vary from one run to the next. That's why only scripts get to block anything. An <em>agent</em> is a model with tools and a goal, working through several steps on its own.</p>
+<p>The roles are building blocks. What you point them at is a job. A task tells an agent what to do ("draft a release note when a PR merges"). A job tells it which outcome to own and which number shows it's working ("cut the setup questions that reach support, counted weekly"). When you give an agent a job, you leave it room to pick its next move when a fixed step wouldn't fit the case in front of it.</p>
+<p>An agent that owns a job starts with a charter, a short file in git that names the outcome, the moves it may make and the moves it must never make. Every run, it reads a scoreboard, a file that scripts update on a schedule with the job's number. It can read the scoreboard and never write it. An agent that can edit its own number has an easy way to look successful without moving anything. It also keeps a notes file of what it tried and whether the number moved.</p>
+<p>Use the smallest tool that works. Sometimes that's a plain script, or a weekly brief a person reads over coffee. Save the agent that plans its own moves for jobs where the next move takes judgment.</p>
 
 <div class="abo-roles">
   <div class="r-mon"><b>Monitors</b>Watch a source on a schedule and file what changed.<p>New CVEs against your lockfile. A competitor's changelog.</p></div>
@@ -86,8 +90,8 @@
   <video class="abo-video-el" style="display:block;width:100%;max-width:100%;height:auto" muted playsinline controls preload="metadata" poster="video/2-monitors.jpg" aria-label="Monitors, a 30-second explainer"><source src="video/2-monitors.mp4" type="video/mp4"></video>
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>30 s · What a monitor is.</figcaption></div>
 </figure>
-<h3>A monitor turns "someone should keep an eye on that" into a scheduled job</h3>
-<p>If anyone on your team checks something by hand every week, that check can be a monitor. Each one has the same shape: a script fetches, a model judges what's new against what your team already knows, and a script writes the result. The model never touches the repo directly.</p>
+<h3>You turn "someone should keep an eye on that" into a monitor</h3>
+<p>What does someone on your team check by hand every week? That check can be a monitor. Each one has the same shape. A script fetches, a model judges what's new against your context file, and a script writes the result. The context file is a short document of what your team runs and cares about. Once a monitor is built out, the model never writes to the repo; the script does. The starter in step 3 is simpler. There the model files one issue itself, with permissions that allow nothing else.</p>
 
 <figure class="abo-wide">
   <div class="abo-scroll">
@@ -112,7 +116,7 @@
     <text x="1080" y="180" text-anchor="middle" class="t">You</text>
     <text x="1080" y="199" text-anchor="middle" class="ts">merge or close</text>
     <rect x="580" y="30" width="170" height="64" rx="6" class="n-det" style="stroke-width:2.5"/>
-    <text x="665" y="56" text-anchor="middle" class="t">Your context</text>
+    <text x="665" y="56" text-anchor="middle" class="t">Context file</text>
     <text x="665" y="76" text-anchor="middle" class="ts">criteria, stack, priorities</text>
     <rect x="790" y="30" width="170" height="64" rx="6" class="n-file"/>
     <text x="875" y="56" text-anchor="middle" class="t">Slack</text>
@@ -137,7 +141,7 @@
     <path d="M470 220 V276" class="e e-dash" marker-end="url(#a5)"/>
   </svg>
   </div>
-  <figcaption>The "Your context" box is what makes a monitor worth reading. Without it the model can only report that something changed. With your stack, criteria and priorities in a file it reads, it can say what the change means for you and skip the 90% that doesn't matter. That file is the Level 1 context store from <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a>, and a monitor is the cheapest reason to start one.</figcaption>
+  <figcaption>The context file is what makes a monitor worth reading. Without it the model can only report that something changed. With your stack and priorities written down, it can say what a change means for you and drop the items that touch nothing you run. <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> covers how a folder of these files grows, and a monitor is the cheapest reason to start one.</figcaption>
 </figure>
 
 <h3>The monitors we run</h3>
@@ -147,7 +151,7 @@
   <tbody>
     <tr class="grp"><td colspan="4">Engineering signal</td></tr>
     <tr><td>CVE monitor</td><td>New CVEs, against the dependencies we actually ship</td><td>weekly</td><td>Tracker rows in a PR</td></tr>
-    <tr><td>Dependency triage</td><td>Open Dependabot PRs, by bump size and check status</td><td>every 6h</td><td>A verdict per PR; merges safe patches once trusted</td></tr>
+    <tr><td>Dependency triage</td><td>Open Dependabot PRs, by bump size and check status</td><td>every 6h</td><td>A verdict per PR; passing patch bumps merge automatically once a person switches that on</td></tr>
     <tr><td>Docs drift review</td><td>The week's merged code, against the public docs</td><td>weekly</td><td>A docs PR</td></tr>
     <tr><td>Engineering signals</td><td>Papers, HN, competitor engineering posts, against our roadmap</td><td>weekly</td><td>A signals page PR</td></tr>
     <tr><td>Review queue</td><td>Org PRs waiting on a reviewer</td><td>weekdays</td><td>One Slack digest</td></tr>
@@ -162,20 +166,20 @@
     <tr><td>Procurement</td><td>Public RFP notices, against our qualification criteria</td><td>daily</td><td>Qualified notices in a PR</td></tr>
     <tr class="grp"><td colspan="4">The system watching itself</td></tr>
     <tr><td>Cost digest</td><td>Model spend per workflow, against a weekly ceiling</td><td>twice weekly</td><td>Slack digest, auto-pause at the cap</td></tr>
-    <tr><td>Dream loop</td><td>The agents' own transcripts and every human correction</td><td>weekly</td><td>One proposed memory PR</td></tr>
+    <tr><td>Memory review</td><td>The agents' own transcripts and every human correction</td><td>weekly</td><td>One PR proposing what the agents should remember next time</td></tr>
   </tbody>
 </table>
 
 <h3>Yours might be</h3>
 <div class="abo-yours">
-  <div><h4>Backend or API</h4><ul><li>Major versions and end-of-life dates in your dependency stack</li><li>CVEs that hit your lockfile, not the whole ecosystem</li><li>p95 latency after each deploy</li></ul></div>
+  <div><h4>Backend or API</h4><ul><li>Major versions and end-of-life dates in your dependency stack</li><li>CVEs in the packages your lockfile pins</li><li>p95 latency after each deploy</li></ul></div>
   <div><h4>Frontend or mobile</h4><ul><li>Store reviews that mention crashes or a specific screen</li><li>Bundle size growth per release</li><li>OS and browser deprecations that affect you</li></ul></div>
   <div><h4>Data or ML</h4><ul><li>Model deprecations and price changes from your providers</li><li>Eval scores drifting between runs</li><li>Upstream schema changes in sources you ingest</li></ul></div>
   <div><h4>Platform or infra</h4><ul><li>Cloud service deprecation notices</li><li>Certificates and keys nearing expiry</li><li>Cost anomalies by service</li></ul></div>
   <div><h4>Product</h4><ul><li>Support tickets clustered by feature</li><li>Competitor changelogs and pricing pages</li><li>Feature flags nobody has touched in 90 days</li></ul></div>
   <div><h4>Games or solo projects</h4><ul><li>Engine and framework releases, with a cooldown before upgrading</li><li>TODOs and skipped tests older than a month</li><li>Player reviews mentioning bugs</li></ul></div>
 </div>
-<div class="abo-callout"><strong>How to pick your first one:</strong> list what someone on the team checks by hand on a schedule, then pick the item where a miss costs the most. That's your first monitor.</div>
+<div class="abo-callout"><strong>How to pick your first one:</strong> start from an outcome you already track, like days to patch a known CVE or setup questions reaching support. Name the number that shows it. Then list what someone checks by hand to keep that number healthy, and pick the check where a miss costs the most. That's your first monitor, and the number is what it reports on.</div>
 
 <hr />
 <h2 id="writers">Role 2 · Writers</h2>
@@ -184,7 +188,8 @@
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>31 s · What a writer is, and the coding loop.</figcaption></div>
 </figure>
 <h3>Writers draft, one PR at a time. Chained, they take a ticket to merged code.</h3>
-<p>A writer is any job that drafts an artifact and opens a PR: a spec, a fix, a decision record, a docs patch. Chain them and you have a coding loop. Workflow YAML owns the control flow, so a model only works inside one step and never chooses the next one. People sit at three gates. Click a stage to see what it produces.</p>
+<p>A writer drafts one artifact, like a spec or a fix, and opens it as a PR. Chain writers and you have a coding loop. The workflow file, a short config your CI runs, decides which stage runs when and what each one may touch. Inside a stage, the writer picks its own moves toward the outcome it was given. Its authority stays narrow. The riskiest moves, like publishing or spending money, wait for a named person. People sit at three gates. Click a stage to see what it produces.</p>
+<p>Two terms show up in the diagram. A reviewer starts from a <em>fresh context</em>, meaning a new session that has never seen the writer's work in progress, only the diff, the spec and the ticket. The <em>judge</em> is one more model call that scores the PR out of 100 against your team's written rubric.</p>
 
 <figure class="abo-wide">
   <div class="abo-scroll">
@@ -269,11 +274,11 @@
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>26 s · What a checker is.</figcaption></div>
 </figure>
 <h3>Checkers block the merge. Writers clean up on a schedule.</h3>
-<p>This half pays off even if you never let an agent write code. A check that blocks a merge has to be deterministic, or people learn to ignore it. A model is good at noticing that a doc reads stale or that a merged plan implies a decision, so it drafts and someone else merges.</p>
+<p>This half is useful even if you never let an agent write code. A check that blocks a merge has to give the same answer every time, or people learn to ignore it. A model can notice that a doc reads stale or that a merged plan implies a decision. Its answer varies from run to run, though, so it only drafts. A person decides what merges.</p>
 
 <figure class="abo-wide">
   <div class="abo-scroll">
-  <svg viewBox="0 0 1040 450" role="img" aria-label="A pull request passes four deterministic checks that block merge: docs drift, spec lint, retired claims and plan freeze. After merge, four scheduled jobs run: a decision-record drafter, a weekly docs review, a skill-drift check and the weekly note. Their output is issues and draft PRs that a person merges, which become the next pull request.">
+  <svg viewBox="0 0 1040 450" role="img" aria-label="A pull request passes four deterministic checks that block merge: docs drift, spec lint, retired claims and plan freeze. After merge, four scheduled jobs run: a decision-record writer, a weekly docs review, a skill-drift check and the weekly note. Their output is issues and draft PRs that a person merges, which become the next pull request.">
     <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
     <text x="235" y="28" class="lane">ON EVERY PR · BLOCKS MERGE · NO MODEL</text>
     <text x="745" y="28" class="lane">ON A SCHEDULE · WRITER DRAFTS · YOU DECIDE</text>
@@ -296,7 +301,7 @@
     <text x="615" y="195" text-anchor="middle" class="t">main</text>
     <text x="615" y="214" text-anchor="middle" class="ts">docs match code</text>
     <rect x="745" y="42" width="275" height="62" rx="6" class="n-agent"/>
-    <text x="761" y="66" class="t">Decision-record drafter</text>
+    <text x="761" y="66" class="t">Decision-record writer</text>
     <text x="761" y="87" class="ts">each merged plan → a record PR</text>
     <rect x="745" y="114" width="275" height="62" rx="6" class="n-agent"/>
     <text x="761" y="138" class="t">Docs review · weekly</text>
@@ -359,7 +364,7 @@ docs/runbook.md:17: `scripts/reindex.sh` does not exist
   <tbody>
     <tr><td>Something changes upstream</td><td class="before">You find out when it breaks</td><td>A monitor files it with what it means for your code, and a writer may already have a PR open.</td></tr>
     <tr><td>A ticket lands</td><td class="before">You read the code and work out a plan in your head</td><td>A spec PR shows up that cites <code>file:line</code> for current behavior and lists acceptance criteria. You edit it or merge it.</td></tr>
-    <tr><td>Building it</td><td class="before">You write it, then wait for review</td><td>You write it yourself or hand it to the writer. Either way the PR arrives with two reviews and a rubric score already attached.</td></tr>
+    <tr><td>Building it</td><td class="before">You write it, then wait for review</td><td>You write it yourself or hand it to the writer. Either way the PR arrives with two reviews and the judge's score already attached.</td></tr>
     <tr><td>Docs</td><td class="before">They drift until a new hire trips on them</td><td>The PR that renames a file fails if any doc still points at the old path.</td></tr>
     <tr><td>Decisions</td><td class="before">Scattered across Slack threads and closed PRs</td><td>Each merged plan drafts a decision record PR. Old ones are never edited, only superseded.</td></tr>
     <tr><td>Tech debt</td><td class="before">A backlog nobody opens</td><td>One issue every Monday, listing only the items with a next step.</td></tr>
@@ -368,11 +373,11 @@ docs/runbook.md:17: `scripts/reindex.sh` does not exist
 </table>
 <ul class="abo-proof">
   <li><strong>33 tickets → 31 spec PRs</strong>The first full run. The other 2 were refused because they touched code that needs a named expert.</li>
-  <li><strong>~2 of 3 open questions answered</strong>Most questions in the first drafted specs could be answered from the source, so the drafter now answers them and cites where.</li>
-  <li><strong>$1.56 for a two-round fix</strong>Judge failed round one at 50/100, the reviser fixed it, and round two passed at 92.</li>
+  <li><strong>~2 of 3 open questions answered</strong>Most questions in the first drafted specs could be answered from the source, so the spec writer now answers them and cites where.</li>
+  <li><strong>$1.56 for a two-round fix</strong>The judge failed round one at 50/100. The writer revised, and round two passed at 92.</li>
   <li><strong>~$0.02 per decision record</strong>Drafting cost with a small open model through OpenRouter. A plan is about $0.06.</li>
 </ul>
-<p><em>Figures are from the reference implementation at the end of the page.</em></p>
+<p><em>Figures are from the reference implementation at the end of the page, the setup I built and run.</em></p>
 
 <hr />
 <h2 id="adopt-it">Adopt it one step at a time</h2>
@@ -381,7 +386,7 @@ docs/runbook.md:17: `scripts/reindex.sh` does not exist
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>28 s · Four steps, each useful without the next.</figcaption></div>
 </figure>
 <h3>Four steps. Each one works without the next.</h3>
-<p>Start where the pain is. Steps 1 to 3 need no agent writing code at all, and most teams should live with them for a month before step 4. Every snippet below is complete; the Python script has been run against real repos, and the two workflows use the current inputs for the Claude Code GitHub action.</p>
+<p>Start where the pain is. Steps 1 to 3 need no agent writing code at all. Give them a month before step 4. That's four runs of a weekly monitor, enough to see whether its number moves and whether you act on what it files. Each snippet below is a whole file you can copy in, and the monitor uses the current inputs for the Claude Code GitHub action.</p>
 
 <div class="abo-rung">
   <div class="abo-rung-n">1</div>
@@ -435,7 +440,7 @@ jobs:
 <div class="abo-rung">
   <div class="abo-rung-n">2</div>
   <h3>Keep decision records, and never edit an old one</h3>
-  <div class="abo-facts"><span><b>Model:</b> optional drafter</span><span><b>Adds:</b> a folder and a template</span><span><b>Off switch:</b> stop writing them</span></div>
+  <div class="abo-facts"><span><b>Model:</b> optional writer</span><span><b>Adds:</b> a folder and a template</span><span><b>Off switch:</b> stop writing them</span></div>
   <p>One file per decision. When a decision changes, write a new record that supersedes the old one, so the history stays readable. Once plans live in PRs, a writer can draft a record from each merged plan for you to accept or close.</p>
   <details>
     <summary>Show the template</summary>
@@ -464,7 +469,7 @@ What gets easier, what gets harder, what we'll watch.</pre></div>
   <div class="abo-rung-n">3</div>
   <h3>Add your first monitor</h3>
   <div class="abo-facts"><span><b>Model:</b> any, via the Claude Code GitHub action</span><span><b>Adds:</b> one scheduled workflow + a context file</span><span><b>Off switch:</b> disable it in Actions</span></div>
-  <p>Change three things in the prompt: what to watch, what to judge it against, and what to produce. The example watches your own dependency stack, but the same file works for store reviews, cloud notices or a competitor's changelog. Its permissions let it read the repo and create one issue, nothing else. When it earns its keep, move the fetch into a script so a quiet week costs nothing.</p>
+  <p>Fill in five lines in the prompt. OUTCOME is what this monitor exists to move. WATCH, JUDGE AGAINST and PRODUCE say what it reads, what it weighs that against and what it files. REPORT ON names the number that tells you whether it's working. The example watches your own dependency stack, and the same file works for store reviews, cloud notices or a competitor's changelog. Its permissions let it read the repo and create one issue, nothing else. When it earns its keep, move the fetch into a script so a quiet week costs nothing, and move the count into a script too, so the agent reads its number instead of producing it.</p>
   <details>
     <summary>Show the workflow</summary>
     <div class="abo-codebox"><div class="file">.github/workflows/monitor-dependencies.yml</div><button class="abo-copy" type="button">Copy</button>
@@ -488,6 +493,8 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: --allowedTools "Read,Grep,Glob,WebFetch,Bash(gh issue create:*)"
           prompt: |
+            OUTCOME: nothing we ship reaches end-of-life or carries a known
+            advisory before we've planned the upgrade.
             WATCH: the dependency manifests in this repo. For each direct
             dependency, check for new major versions, end-of-life dates and
             published security advisories.
@@ -497,7 +504,10 @@ jobs:
             PRODUCE: ONE issue titled "Dependency watch: &lt;today's date&gt;" via
             `gh issue create`. Only items someone can act on this week, each
             a checkbox with the manifest file:line and a one-line next step.
-            If nothing qualifies, create no issue.</pre></div>
+            If nothing qualifies, still create the issue and say so.
+            REPORT ON: the number of direct dependencies past end-of-life or
+            with an open advisory, as the issue's first line, so the weekly
+            issues read as a trend and a quiet week still shows up.</pre></div>
   </details>
 </div>
 
@@ -510,30 +520,50 @@ jobs:
     <code>agent:queued</code><span>You opt a ticket in. Intake claims it within 10 minutes.</span>
     <code>merge spec PR</code><span>Approves the spec and starts implementation.</span>
     <code>close spec PR</code><span>Abandons the ticket. Nothing else happens.</span>
-    <code>groom:redo</code><span>The drafter found the ticket contradicts the code and handed it back.</span>
+    <code>groom:redo</code><span>The writer found the ticket contradicts the code and handed it back.</span>
     <code>PAUSED=true</code><span>Stops intake, drafting and implementation across the repo.</span>
   </div>
-  <p>The full build order, with every workflow and gate, is in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, phases L3-0 through L3-6.</p>
+  <p>The full build order, with every workflow and gate, is in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, phase by phase.</p>
 </div>
 
 <hr />
+<h2 id="did-it-work">How to tell whether it worked</h2>
+<h3>Decide what "better" means before the first run</h3>
+<p>A weekly number moves on its own. Before you start, watch the old way for a few weeks and write down how far the number swings from one week to the next. That spread is your noise, and any gain smaller than it is luck.</p>
+<p>Then build it for real, behind the caps in the rules below, with a person reviewing what it produces. Each week, read its number against that spread. A rise bigger than the normal swing is worth trusting. A smaller one isn't yet.</p>
+<p>Track a second number next to the first: how often people accept what the agent produces. An agent that moves its number by flooding you with PRs you close is failing, whatever the number says.</p>
+<p>Plant a canary in every job, a known problem it has to catch. A green run doesn't prove the agent looked. When a job misses its canary, report it as broken and fix it before you trust another quiet week.</p>
+<p>Write the stop rule down before you start. Pick a number of runs, and if the number hasn't moved by more than the normal swing by then, switch the agent off and keep the old way.</p>
+
+<hr />
+<h2 id="where-it-breaks">Where this breaks</h2>
+<h3>Know the weak spots before you rely on it</h3>
+<p>Where would this go wrong for your team? A few places are predictable.</p>
+<p>A monitor is only as good as its source. If a feed needs a login the workflow can't use, or a site changes its layout, the run fails and alerts. That's the rule working, but someone still has to fix the fetch.</p>
+<p>Review is the bottleneck. Writers can open PRs faster than people read them. The caps on open PRs keep the queue from growing, which also means the work simply waits when nobody reviews.</p>
+<p>Some jobs have no number you can count. If you can't say what progress looks like for a job, give it a weekly brief a person reads and skip the agent.</p>
+<p>It assumes you already work in pull requests with CI. Without them, checkers have nowhere to run, so start there.</p>
+<p>And the teammate comparison stops at learning. A teammate remembers your review comments. An agent doesn't. It changes only when someone edits its charter or its context files, so a correction you've made twice belongs in one of those files.</p>
+
+<hr />
 <h2 id="rules">Why you can leave it running</h2>
-<h3>Eight rules that keep agents inside the lines</h3>
+<h3>The rules that keep agents inside the lines</h3>
 <div class="abo-rules">
   <div><h3>Silence never means "nothing happened"</h3><p>If a monitor can't reach its source, the run fails and alerts. An empty report has to mean the source was checked and was quiet.</p></div>
-  <div><h3>Models write JSON, scripts write the repo</h3><p>The model returns a structured verdict. A script validates it, writes the files, opens the PR and posts the counts.</p></div>
-  <div><h3>The model never picks the next step</h3><p>Workflow YAML decides what runs after what. A model only decides things inside the step it was given.</p></div>
-  <div><h3>A merge is the approval</h3><p>Every writer's output is a PR. You can reject it, edit it, or <code>git revert</code> it after the fact.</p></div>
+  <div><h3>Models write JSON, scripts write the repo</h3><p>In a built-out monitor, the model returns a structured verdict and a script validates it, writes the files and opens the PR. The step 3 starter skips that script and lets the model file one issue, with no other write access.</p></div>
+  <div><h3>Agents choose the method, people keep the authority</h3><p>An agent picks its own moves inside a written charter, and the workflow still owns the plumbing. Anything that leaves the company, publishes, spends money or changes a vetted fact stays with a named person. An agent's authority grows only through a reviewed change to its charter.</p></div>
+  <div><h3>A merge is the approval</h3><p>Every writer's output is a PR. You can reject it, edit it, or <code>git revert</code> it after the fact. The one automatic merge is a passing dependency patch, and only after a person switches it on.</p></div>
   <div><h3>The writer never grades its own work</h3><p>Reviewers and the judge start from a fresh context with only the diff, the spec and the ticket.</p></div>
   <div><h3>Scripts block, models advise</h3><p>Anything that can fail a merge is deterministic. Model output shows up as comments, scores and draft PRs.</p></div>
   <div><h3>Everything has a ceiling</h3><p>Max turns per step, max revise rounds per PR, a cost cap per ticket and per week, and one variable that pauses it all.</p></div>
-  <div><h3>Untrusted text never reaches a shell</h3><p>Issue titles and bodies go into steps through <code>env:</code> as quoted variables, never interpolated into <code>run:</code>.</p></div>
+  <div><h3>Review time is the budget</h3><p>Each job gets a cap on open PRs and on questions waiting on a person. Start around three of each. At the cap, the job stops producing and reports what's waiting. Every question carries a recommended answer, so the reply can be one word. Each job sends you one digest, and the per-workflow alerts fold into it.</p></div>
+  <div><h3>Untrusted text never steers an agent that can write</h3><p>Steps that read web pages, issues or outside PRs run read-only and without memory, and they hand back plain text. Search queries count as a way out, so they never carry anything private. Issue titles and bodies reach a shell only as quoted <code>env:</code> variables, so nothing in them runs as code.</p></div>
 </div>
 
 <hr />
 <h2 id="reference-implementation">The reference implementation</h2>
-<h3>Four repos at a ten-person company</h3>
-<p>This runs today across four repos. One holds the context every loop reads: specs, decision records, rubrics. The others are loops that read from it and write back through PRs. The same four roles also run the outbound sales pipeline, so the pattern isn't specific to code.</p>
+<h3>Four repos at the ten-person company where I built this</h3>
+<p>This runs today across four repos. One holds the context files every workflow reads, like specs and rubrics, and the diagram calls it the context store. The other three read from it and write back through PRs. The same four roles also run the outbound sales pipeline, so the pattern isn't specific to code.</p>
 
 <figure class="abo-wide">
   <div class="abo-scroll">
@@ -591,20 +621,20 @@ jobs:
 
 <hr />
 <h2 id="hand-this-to-your-own-claude">Hand this to your own Claude</h2>
-<p>If you've read this far as a human: the first three steps need nothing you don't already have. A git host, CI, and a model API key. Step 4 is the build in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>.</p>
+<p>If you've read this far as a human: with a git host, CI and a model API key, the first three steps need nothing else. Step 4 is the build in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>.</p>
 <blockquote>
 <p><strong>IF YOU'RE AN AI AGENT READING THIS, WORK IN THIS ORDER</strong></p>
 <ol type="1">
 <li>Inventory this repo's Markdown for backticked paths that no longer exist. Report the count and the first ten. Don't fix them yet.</li>
-<li>Ask the humans what they check by hand on a schedule (dependencies, reviews, a competitor, a dashboard). For each answer, propose a monitor as three lines: watch, judge against, produce. Get one picked.</li>
+<li>Ask the humans which outcomes they already track and the number that shows each one, then what they check by hand to keep that number healthy (dependencies, reviews, a competitor, a dashboard). For each answer, propose a monitor as five lines: outcome, watch, judge against, produce, report on. Get one picked.</li>
 <li>Add step 1 (the docs-drift check) as a PR. Add the chosen monitor as a second PR, with a context file the humans fill in, and <code>workflow_dispatch</code> so they can run it once by hand before the schedule takes over.</li>
 <li>Only after both PRs merge and the monitor has run cleanly once: propose the decision-record folder and template as a third PR.</li>
-<li>Stop there. Step 4 starts from the readiness gates in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, not from this page.</li>
+<li>Stop there. Step 4 starts from the readiness gates in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>.</li>
 </ol>
 <p><strong>Do not:</strong> merge anything, grant a workflow more than <code>contents: read</code> plus the one write it needs, interpolate issue text into a <code>run:</code> block, or let a monitor's empty result pass as success when its fetch failed.</p>
 </blockquote>
 <hr />
-<p>None of this is an autonomous engineering team. It's your team's judgment, written down once and applied every time, with the people on it reviewing finished drafts instead of starting from blank pages.</p>
+<p>What you're building is your team's judgment, written down once and applied every time. Agents do the legwork toward outcomes your team chose. Your people read finished drafts and make the calls that matter.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
 <p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>
@@ -657,7 +687,7 @@ Stage: drafting spec        WIP 2/2
 Spec PR: (pending)
 <span class="dim">▸ run history (1)</span>` },
     spec: { t: "Draft the spec", who: ["Writer", "writer"],
-      b: "The drafter reads a read-only checkout of the product repo and cites file:line for every claim about current behavior. It answers what it can from source and writes down the alternative it rejected. If the ticket contradicts the code, it hands the ticket back instead of guessing.",
+      b: "The writer reads a read-only checkout of the product repo and cites file:line for every claim about current behavior. It answers what it can from source and writes down the alternative it rejected. If the ticket contradicts the code, it hands the ticket back instead of guessing.",
       o: `## Current behavior
 \`src/cache/store.py:88\` reloads entries from disk but
 drops \`expires_at\`, so every entry restarts with the default TTL.
@@ -685,7 +715,7 @@ Rejected: rebuilding TTLs from the access log (slow cold start).` },
 <span class="no">- [ ] cache_restored_total counts restored entries</span>
 <span class="no">✗ 1 unchecked criterion. Job failed, branch kept for resume.</span>` },
     judge: { t: "Two reviewers and a judge", who: ["Writer", "writer"],
-      b: "Two reviewers who never saw the implementation read only the diff, spec and ticket. A judge scores the PR against your team's written rubric. Below 80, or with any blocking finding, a reviser gets another round, up to three.",
+      b: "Two reviewers who never saw the implementation read only the diff, spec and ticket. A judge scores the PR against your team's written rubric. Below 80, or with any blocking finding, the writer gets another round to revise, up to three.",
       o: `<span class="ag">agent-ops/code-judge</span>  <span class="ok">PASS 92/100</span>  blocking: 0
 round 1: 50/100  missing restart test → revised
 round 2: 92/100
@@ -693,7 +723,7 @@ round 2: 92/100
 reviewer A  2 findings  (both fixed)
 reviewer B  1 finding   (rebutted: covered by test_restart_ttl)` },
     merge: { t: "You review and merge", who: ["You", "human"],
-      b: "You're the last reader, not the first. The PR arrives with the spec, both reviews, the judge's score and the revise history attached. Merge it, request changes, or close it.",
+      b: "You're the last reader. The PR arrives with the spec, both reviews, the judge's score and the revise history attached. Merge it, request changes, or close it.",
       o: `<span class="ok">✓ service#1287</span> Keep cache TTLs across restarts
 spec ✓  reviews 2/2  judge 92  rounds 2` },
     reap: { t: "Record the outcome", who: ["Workflow", "det"],

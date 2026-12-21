@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What's a Context Repository? — Charlcye Mitchell</title>
-  <meta name="description" content="A plain-English walk through what a context repository is and why it's the first step to getting real results from AI at your company." />
+  <meta name="description" content="A plain-English walk through what a context repository is and why it's the first step to getting useful answers from AI at your company." />
   <meta name="author" content="Charlcye Mitchell" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="What's a context repository?" />
-  <meta property="og:description" content="A plain-English walk through the first step to getting real results from AI at your company." />
+  <meta property="og:description" content="A plain-English walk through the first step to getting useful answers from AI at your company." />
   <meta property="og:url" content="https://charlcye.ai/what-is-a-context-repository/" />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -36,78 +36,126 @@
         <p class="eyebrow">START HERE · PLAIN ENGLISH</p>
         <h1>What's a context repository, and why should you care?</h1>
         <p class="paper-subtitle">
-          A five-minute walk through the first step to getting real
-          results from AI. No technical background needed.
+          A five-minute walk through the first step to getting useful
+          answers from AI. No technical background needed.
         </p>
       </header>
 
       <div class="paper-body">
 
+        <p>
+          AI gets questions about your business wrong because it has never
+          read anything about your business. A context repository fixes
+          that. It's what your people know, written down in one place the
+          AI can search. Here's how it works, using one question.
+        </p>
+
         <h2>Start with one question</h2>
         <p>
           Think of a question that comes up at your company every week.
           Something like "What discount can we offer a returning customer?"
-          or "How do we handle a refund over $500?" Now think about who
-          answers it. Odds are it's the same one or two people, and they're
-          busy.
+          or "How do we handle a refund over $500?" Now, who answers it?
+          Odds are it's the same one or two people, and they're busy.
         </p>
         <p>
-          Here's the problem: the answer lives in their heads. When they're
-          on vacation, out sick, or gone for good, the answer goes with them.
+          Here's the problem. The answer lives in their heads, so when
+          they're out for the week, the answer is out too. If they leave,
+          it leaves with them.
         </p>
 
         <h2>Try asking an AI</h2>
         <p>
           You could type that same question into ChatGPT or Claude. You'll
-          get a confident, well-written answer that's wrong for your
-          business. It isn't the AI's fault. It has never seen your pricing,
-          your policies, or how you actually do things. It's like asking a
-          smart stranger off the street.
+          get a confident, well-written answer, and there's a good chance
+          it's wrong for your business. That isn't the AI's fault. It has
+          never seen your refund policy or your price list, so it fills the
+          gap with what a typical company might do. It's like asking a smart
+          stranger off the street.
         </p>
 
         <h2>Now picture a binder</h2>
         <p>
-          Imagine your best employee wrote down everything a new hire needs
-          to know: your pricing, your customers, your policies, how each
-          team does its work. All organized, all in one place, all kept up
-          to date.
+          Imagine your best employee sat down and wrote out everything a new
+          hire needs to know, from how you price a job to who signs off on a
+          refund. Picture it organized and in one place.
         </p>
         <p>
-          That binder is what we call a <strong>context repository</strong>.
-          The only difference from a real binder is that it's kept in a
-          form both people and AI can read.
+          That binder is what I call a <strong>context repository</strong>.
+          In practice it's ordinary documents in a shared folder, written
+          plainly enough that a person can read them and an AI can search
+          them. There's one big difference from a paper binder. A new hire
+          reads the one page they need. Each time you ask, the AI pulls the pages that match your question,
+          so whatever's written there, right or wrong, shows up in its
+          answers.
         </p>
 
         <h2>Ask the question again</h2>
         <p>
-          Point the AI at the binder and ask your question again. This time
-          it answers the way your best employee would, and it tells you
-          which page it got the answer from, so you can check.
+          Point the AI at the context repository and ask your question
+          again. This time you get something like this:
+        </p>
+        <blockquote>
+          <p>
+            Refunds over $500 need a manager's approval before they go out.
+            Issue the refund in the billing system, then add the approver's
+            name to the order notes. (Source: Refunds and Returns, section 3.)
+          </p>
+        </blockquote>
+        <p>
+          It answers from what your best employee wrote down, and it tells
+          you which page it used, so you can check. Which of the two answers
+          would you want a new hire to act on?
         </p>
         <p>
-          That's the moment it clicks for most leaders. The AI didn't get
-          smarter. It just finally knows your business.
+          It's the same AI you asked a minute ago. The difference is that
+          it has now read your business.
+        </p>
+
+        <h2>Where the binder stops working</h2>
+        <p>
+          A context repository has limits, and it's worth knowing them going
+          in. It only knows what someone wrote down. If the working rule is
+          "check with the ops lead first" and nobody wrote that, the AI won't
+          know it either.
+        </p>
+        <p>
+          It also has to be kept current. When your refund rule changes and
+          the page doesn't, the AI gives the old answer to everyone who asks.
+          That spreads a mistake faster than one person misremembering ever
+          could. And it won't settle a disagreement. If two managers handle
+          refunds differently, writing it down just puts both versions on
+          the page until someone decides.
+        </p>
+        <p>
+          One more thing to expect. The first draft will be wrong in a few
+          places. The page citations are how you find them. When an answer
+          looks off, you open the page it came from and fix it there, and
+          every later answer that draws on that page gets it right.
         </p>
 
         <h2>Why this comes first</h2>
         <p>
-          Most companies skip this step. They buy AI tools, run a training,
-          and wait. People try it, get generic answers, and quietly go back
-          to the old way. Building the binder first is what makes everything
-          after it actually work.
+          It's tempting to start by buying AI tools and running a training.
+          Without a context repository, though, those tools give the generic
+          answers you saw above, and people drift back to the old way. Any
+          AI tool you add later can only be as right as what it has read.
+          The context repository is what it reads.
         </p>
         <p>
-          It also helps on day one, before any AI is involved. New hires
-          ramp up faster, and your experts get fewer interruptions.
+          It helps on day one too, before any AI is involved. A new hire can
+          look up the refund rule instead of waiting for the one person who
+          knows it.
         </p>
 
         <h2>What it takes</h2>
         <p>
-          Usually about 30 days. If your company already has documents like
-          pricing sheets, process guides, and sales materials, we organize
-          and load them. If most of it lives in people's heads, we write it
-          down together. That takes a little longer, and it's often the
-          most valuable part.
+          Usually about 30 days. If you already have documents like pricing
+          sheets and process guides, I gather them and sort them into the
+          shared folder the AI searches. If most of it lives in
+          people's heads, we sit down together and write it down. That takes
+          a little longer. It's also where most of the value is, because
+          it's the part nobody could look up before. After that, someone on
+          your team owns it and updates a page whenever a rule changes.
         </p>
 
         <h2>Want to see it on your business?</h2>
