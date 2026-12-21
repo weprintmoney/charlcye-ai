@@ -67,7 +67,7 @@
 <p>Three words do a lot of work on this page, so here's what I mean by each. A <em>script</em> is plain code that does the same thing every run. A <em>model</em> is the AI itself, and its answer can vary from one run to the next. That's why only scripts get to block anything. An <em>agent</em> is a model with tools and a goal, working through several steps on its own.</p>
 <p>The roles are building blocks. What you point them at is a job. A task tells an agent what to do ("draft a release note when a PR merges"). A job tells it which outcome to own and which number shows it's working ("cut the setup questions that reach support, counted weekly"). When you give an agent a job, you leave it room to pick its next move when a fixed step wouldn't fit the case in front of it.</p>
 <p>An agent that owns a job starts with a charter, a short file in git that names the outcome, the moves it may make and the moves it must never make. Every run, it reads a scoreboard, a file that scripts update on a schedule with the job's number. It can read the scoreboard and never write it. An agent that can edit its own number has an easy way to look successful without moving anything. It also keeps a notes file of what it tried and whether the number moved.</p>
-<p>Use the smallest tool that works. Sometimes that's a plain script, or a weekly brief a person reads over coffee. Save the agent that plans its own moves for jobs where the next move takes judgment.</p>
+<p>Use the smallest tool that works. Sometimes that's a plain script, or a weekly brief a person reads over coffee. Save the agent that plans its own moves for jobs where the next move takes judgment. <a href="#jobs">Five example jobs</a> show the difference after the roles are introduced.</p>
 
 <div class="abo-roles">
   <div class="r-mon"><b>Monitors</b>Watch a source on a schedule and file what changed.<p>New CVEs against your lockfile. A competitor's changelog.</p></div>
@@ -355,6 +355,32 @@ docs/runbook.md:17: `scripts/reindex.sh` does not exist
       Re-enable it or delete it.</pre>
   </div>
 </div>
+
+<hr />
+<h2 id="jobs">Putting the roles to work</h2>
+<h3>What each job owns, and what it may touch</h3>
+<p>Here's how the roles above combine into jobs at a small software company. Read across a row to see the outcome, the number that shows it's working, the person who owns it, and the smallest tool that does it. Only two of the five need an agent that plans.</p>
+<table class="abo-mon-tbl abo-jobs-tbl">
+  <thead><tr><th>Job</th><th>Outcome it owns</th><th>Scored by</th><th>Owner</th><th>Does the work</th></tr></thead>
+  <tbody>
+    <tr><td>Keep the docs true</td><td>Public docs match the shipped product</td><td>Open mismatches between docs and code</td><td>Engineering lead</td><td>A check script</td></tr>
+    <tr><td>Get trial users to first success</td><td>New users reach a working setup</td><td>Share of signups set up within a week</td><td>Product</td><td>An agent</td></tr>
+    <tr><td>Answer security reviews fast</td><td>Questionnaires go back within a day</td><td>Days to return a questionnaire</td><td>Sales</td><td>A weekly brief with drafted answers</td></tr>
+    <tr><td>Bid on the right contracts</td><td>Every qualifying RFP gets a decision</td><td>Bids surfaced that someone chose to pursue</td><td>Founder</td><td>A weekly brief</td></tr>
+    <tr><td>Ship without breaking users</td><td>Releases go out with no regressions</td><td>Bugs found after release</td><td>Engineering lead</td><td>An agent</td></tr>
+  </tbody>
+</table>
+<p>The second table is the charter in miniature. The middle column is where the agent gets to choose its moves. The last column never changes without a reviewed edit to the charter.</p>
+<table class="abo-mon-tbl abo-jobs-tbl">
+  <thead><tr><th>Job</th><th>Roles it uses</th><th>May do</th><th>Never does</th></tr></thead>
+  <tbody>
+    <tr><td>Keep the docs true</td><td>Docs drift review, the docs-drift check</td><td>Fail a PR, open a docs fix</td><td>Edit product code or publish the site</td></tr>
+    <tr><td>Get trial users to first success</td><td>Release intelligence, a writer for docs fixes</td><td>Draft issue replies and docs fixes, propose onboarding changes</td><td>Post a public reply or change the product</td></tr>
+    <tr><td>Answer security reviews fast</td><td>CVE monitor, Regulatory</td><td>Draft answers from approved documents</td><td>Send anything to a customer</td></tr>
+    <tr><td>Bid on the right contracts</td><td>Procurement, Competitive signals</td><td>Qualify notices, summarize each bid</td><td>Submit a bid or contact a buyer</td></tr>
+    <tr><td>Ship without breaking users</td><td>Dependency triage, QA status, CVE monitor</td><td>Triage flaky tests, open fix PRs</td><td>Merge its own work or cut a release</td></tr>
+  </tbody>
+</table>
 
 <hr />
 <h2 id="what-it-adds-up-to">What it adds up to</h2>

@@ -1106,6 +1106,7 @@ footer a:hover {
 
 .abo .abo-mon-tbl td:first-child { font-weight: 600; width: 22%; }
 .abo .abo-mon-tbl td:nth-child(3) { white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.abo .abo-jobs-tbl td:nth-child(3) { white-space: normal; font-family: inherit; font-size: inherit; color: inherit; }
 .abo .abo-mon-tbl tr.grp td {
   font-family: var(--mono);
   font-size: 0.7rem;
