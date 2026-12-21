@@ -50,7 +50,7 @@
 <blockquote>
 <p><strong>THE WHOLE PAPER IN FOUR LINES</strong></p>
 <ol type="1">
-<li>The project isn’t “adopt AI.” It’s externalization: getting what your experts know out of their heads and into artifacts a machine can read and enforce.</li>
+<li>The project is externalization: getting what your experts know out of their heads and into artifacts a machine can read and enforce.</li>
 <li>Build in three levels: context, then loops, then graphs. Each one pays for itself. Skip ahead and you get answers that sound sure and are wrong.</li>
 <li>You almost certainly don’t need new infrastructure. Git, CI, and pull requests carry Levels 1–3 further than anyone expects.</li>
 <li>The human never leaves. They move up: from doing the work to owning the criteria that judge it.</li>
@@ -63,9 +63,9 @@
 <hr />
 <h2 id="step-0-the-problem-you-actually-have">Step 0 · The problem you actually have</h2>
 <p>At a small company, expertise is concentrated by design. One person owns positioning. One owns the core engine. One owns QA strategy. One owns the sales motion. That concentration is how specialized things get built. But it also means every question, every review, every triage routes through the same few heads, and those heads spend most of their hours on work that wouldn’t need their specific expertise if that expertise were written down somewhere a machine could read it.</p>
-<p>Meanwhile, frontier models are already capable of a large share of that routed work. The bottleneck isn’t model intelligence. The bottleneck is that your company’s knowledge lives in people’s heads, chat scrollback, meeting recordings nobody rewatches, and a wiki that was last accurate two reorgs ago. A model with no access to your truth produces confident, generic, wrong answers. The same model with organized access to your truth produces work you’d sign.</p>
+<p>Meanwhile, frontier models are already capable of a large share of that routed work. What holds them back is that your company’s knowledge lives in people’s heads, chat scrollback, meeting recordings nobody rewatches, and a wiki that was last accurate two reorgs ago. A model with no access to your truth produces confident, generic, wrong answers. The same model with organized access to your truth produces work you’d sign.</p>
 <blockquote>
-<p>So the project is not “adopt AI.” The project is <strong>externalization</strong>: moving what your experts know out of their heads and into artifacts (documents, rubrics, checks, pipelines) that both humans and models can read, and that machines can enforce. Everything in this paper is a variation on that one move.</p>
+<p>So the project is <strong>externalization</strong>: moving what your experts know out of their heads and into artifacts (documents, rubrics, checks, pipelines) that both humans and models can read, and that machines can enforce. Everything in this paper is a variation on that one move.</p>
 </blockquote>
 <p>The other thing to know at step 0: don’t attempt this as a big-bang transformation. The levels below build on each other, and each one produces value on its own. Teams that skip ahead often build impressive demos that quietly give wrong answers, because the layer underneath was never laid.</p>
 <h2 id="the-three-level-model">The three-level model</h2>
@@ -105,7 +105,7 @@
 </tr>
 </tbody>
 </table>
-<p>Each level is a prerequisite for the next. That’s not a purity rule; it’s a description of what breaks when you skip.</p>
+<p>Each level is a prerequisite for the next, because skipping one breaks the level above it.</p>
 <hr />
 <h2 id="simple-context-management">1 · Simple context management</h2>
 <h3 id="what-we-built">What we built</h3>
@@ -118,7 +118,7 @@
 <h3 id="what-it-unlocked">What it unlocked</h3>
 <p>Immediately: any teammate could ask the AI a question about positioning, pricing, process, or product and get an answer grounded in the current approved documents, with the AI citing which document it read. Meeting capture became a pipeline instead of a chore. Weekly digests of competitive signals, security advisories and industry updates started arriving assembled from sources plus our own context, rather than from someone’s memory of both.</p>
 <blockquote>
-<p><strong>You’d think a human maintains the wiki.</strong> Nobody has to. Every document declares an owner and a last-reviewed date, and CI pings the owner when a document downstream of a change goes stale. Freshness is a notification someone responds to, not a virtue someone must possess.</p>
+<p><strong>You’d think a human maintains the wiki.</strong> Nobody has to. Every document declares an owner and a last-reviewed date, and CI pings the owner when a document downstream of a change goes stale. Freshness becomes a notification someone answers, so nobody has to remember to keep things current.</p>
 </blockquote>
 <blockquote>
 <p><strong>Folder indexes stay current on their own.</strong> A rule fires whenever a file is added or renamed: update the index or the change doesn’t land. The map and the territory can’t drift apart.</p>
@@ -128,7 +128,7 @@
 </blockquote>
 <h3 id="the-human-automation-split">The human / automation split</h3>
 <p><strong>Genuinely human:</strong> deciding the domain taxonomy, arbitrating what’s true when documents conflict, and naming owners. These are judgment calls about your business, and no model should make them for you.</p>
-<p><strong>Automated, including the part everyone dreads:</strong> populating the thing. You don’t sit your experts down to write documentation from scratch. You mine what they’ve already produced. Meeting transcripts contain your positioning debates and their resolutions. Pull-request comment history contains your senior engineers’ actual review standards, stated one correction at a time. Existing architecture decisions, sales calls, and support threads contain most of the rest. The AI drafts documents from that corpus; humans review and approve. Curation is human. Transcription of expertise, it turns out, mostly isn’t.</p>
+<p><strong>Automated, including the part everyone dreads:</strong> populating the thing. You don’t sit your experts down to write documentation from scratch. You mine what they’ve already produced. Meeting transcripts contain your positioning debates and their resolutions. Pull-request comment history contains your senior engineers’ actual review standards, stated one correction at a time. Existing architecture decisions, sales calls, and support threads contain most of the rest. The AI drafts documents from that corpus; humans review and approve. Humans curate; the AI can do most of the transcription.</p>
 <h3 id="the-lesson-we-learned-about-ordering">The lesson we learned about ordering</h3>
 <p>I’ll be honest: we didn’t do this first. Our first automations were monitoring loops. They came before the formal context layer, and they worked. But every one of them got easier to build, easier to trust, and noticeably more accurate once the SSOT existed, because the loops finally had something authoritative to check against. Everyone feels the pull to skip to the exciting part. Start with context anyway. It’s the layer that makes every subsequent layer compound.</p>
 <p>One more note: if your corpus is genuinely large or carries complicated relationships, you may need a specialized retrieval store (a vector database) under this layer. Exhaust organization first. Most sub-fifty-person companies discover their “search problem” was actually a “nobody assigned owners” problem.</p>
@@ -298,18 +298,18 @@
 </tr>
 <tr>
 <td>An agent acted on scraped web content in a way that surprised you</td>
-<td>Injection scanning is missing. That’s a Level 2 safeguard, not a nice-to-have.</td>
+<td>Injection scanning is missing. Add it before going further; it’s a required Level 2 safeguard.</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="what-happens-to-jobs">What happens to jobs</h2>
 <p>Address this head-on, because your team is already wondering, and unspoken fear kills adoption faster than any technical failure.</p>
-<p>The version of adoption this paper describes doesn’t collapse the org chart. It sharpens it. Every role that was already in productive tension with another (sales and positioning, engineering and QA, PM and delivery) becomes more load-bearing, not less. The tension is where product intent gets made explicit: someone has to decide what “good” means, and the roles that argue with each other are the mechanism the org uses to reach that decision. Remove the tension and the org doesn’t get faster. It starts producing work that sounds sure and is wrong, without noticing. A plan that quietly treats marketing, PM, and sales as obsolete may look good in a demo, but it won’t hold up in real use.</p>
-<p>Nothing in this system removes the human from the loop; it moves the human up the loop. The salesperson stops writing every email and starts owning the rubric that judges every email. The senior engineer stops reviewing every pull request line-by-line and starts authoring the invariants and spec templates that constrain thousands of future changes. The QA lead stops executing test passes and starts pressure-testing the harness that runs them continuously. In every case the expert’s judgment reaches further than their hours ever could. That’s leverage, not displacement.</p>
-<p>It also creates real, market-legible work: someone stewards the harness, someone owns evaluation quality, someone builds the platform that decides what ships. Under older titles like “tooling” or “QA,” these can read as demotions. Named accurately, as AI platform engineer or evaluation engineer, they’re some of the fastest-growing roles in the industry, and the work genuinely is the interesting part of the system.</p>
+<p>The version of adoption this paper describes sharpens the org chart. Every role that was already in productive tension with another (sales and positioning, engineering and QA, PM and delivery) carries more weight than before. That tension is where product intent gets made explicit: someone has to decide what “good” means, and the roles that argue with each other are the mechanism the org uses to reach that decision. Remove the tension and the org doesn’t get faster. It starts producing work that sounds sure and is wrong, without noticing. A plan that quietly treats marketing, PM, and sales as obsolete may look good in a demo, but it won’t hold up in real use.</p>
+<p>This system moves the human up the loop. The salesperson stops writing every email and starts owning the rubric that judges every email. The senior engineer stops reviewing every pull request line-by-line and starts authoring the invariants and spec templates that constrain thousands of future changes. The QA lead stops executing test passes and starts pressure-testing the harness that runs them continuously. In every case the expert’s judgment reaches further than their hours ever could, and the expert keeps the job.</p>
+<p>It also creates market-legible work: someone stewards the harness, someone owns evaluation quality, someone builds the platform that decides what ships. Under older titles like “tooling” or “QA,” these can read as demotions. Named accurately, as AI platform engineer or evaluation engineer, they’re some of the fastest-growing roles in the industry, and the work genuinely is the interesting part of the system.</p>
 <blockquote>
-<p>The approval gates are not training wheels to be removed on a schedule. They’re the permanent architecture: autonomy is earned per category of work, monitored continuously, and revoked automatically on failure. The humans aren’t in the loop as a courtesy. They’re in the loop as the design.</p>
+<p>The approval gates are permanent architecture: autonomy is earned per category of work, monitored continuously, and revoked automatically on failure. The humans are in the loop by design.</p>
 </blockquote>
 <h2 id="the-human-automation-boundary-summarized">The human / automation boundary, summarized</h2>
 <table>
@@ -354,7 +354,7 @@
 </tr>
 </tbody>
 </table>
-<p>Two cost rules that belong at the start, not the end: set an API spending ceiling with a hard stop in the same change that stands up your first scheduled agent. Budget the system before it budgets you. And audit your skills and prompts for usage, because context loaded on every session costs tokens whether or not it’s ever used; unused expertise should be retired, not hoarded.</p>
+<p>Two cost rules that belong at the start, not the end: set an API spending ceiling with a hard stop in the same change that stands up your first scheduled agent. Budget the system before it budgets you. And audit your skills and prompts for usage, because context loaded on every session costs tokens whether or not it’s ever used; retire the expertise nobody uses.</p>
 <hr />
 <h2 id="hand-this-to-your-own-claude">Hand this to your own Claude</h2>
 <p>If you’ve read this far as a human: the ask is smaller than it looks. Levels 1 and 2 require no tools beyond what you already run: a git host, CI, and a frontier model. Level 3 requires discipline more than infrastructure.</p>
@@ -368,7 +368,7 @@
 </ol>
 <p>Stop at each readiness gate and get explicit human confirmation before proceeding. The companion implementation paper, <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, provides the full phase-by-phase sequence and a customization worksheet designed for exactly this use.</p>
 </blockquote>
-<p>The system you’ll end up with isn’t an AI that replaced your team. It’s your team’s judgment, running continuously, with your experts finally free to spend their hours on the problems that actually require them.</p>
+<p>The system you’ll end up with is your team’s judgment, running continuously, with your experts finally free to spend their hours on the problems that actually require them.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
 <p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>

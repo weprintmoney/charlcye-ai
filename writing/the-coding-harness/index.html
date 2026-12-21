@@ -53,7 +53,7 @@
 <li>This is the three-level build from <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> end-to-end: a single source of truth, or SSOT, meaning one shared place where your company’s current, approved answers live (Level 1); at least one production loop (Level 2), and a self-improving coding harness on top of them (Level 3). Each level pays for itself alone; every phase inside a level produces value alone.</li>
 <li>Build in phases L1-0 → L3-6. Skipping ahead produces answers that sound sure and are wrong. In a coding harness that wrong work lands in production code, which costs more than a bad draft email.</li>
 <li>You need no new infrastructure. GitHub, git, CI, and Claude Code carry the whole system. The load-bearing decisions are the ones you’d think are boring.</li>
-<li>Autonomy is earned per ticket-class, monitored continuously, and revoked on failure. The humans aren’t in the loop as a courtesy. They’re the reason it works.</li>
+<li>Autonomy is earned per ticket-class, monitored continuously, and revoked on failure. The humans in the loop are the reason it works.</li>
 </ol>
 </blockquote>
 <hr />
@@ -169,7 +169,7 @@
 </ul>
 <p><code>CODEOWNERS</code> routes every folder to a single accountable person. Brand and product to the CEO plus the engineering lead. Market intelligence and marketing to the PM. Commercial and partnerships to sales. This is one file. Enforced by required reviews on every PR. Ownership stops being a convention that decays; it starts being a check that fails.</p>
 <p>A <code>CLAUDE.md</code> at the root, loaded on every session, points to the folder briefs. A <code>CLAUDE.md</code> per folder, capped at ~500 lines, is the doc-index brief for that domain. It’s short enough to load into a fresh session, structured enough that an agent can route from the root to the right document in three hops or fewer. If it can’t, the brief is broken, not the query.</p>
-<p>Contents were drafted by mining what already existed. Meeting transcripts held the positioning debates and their resolutions. PR-comment history held the senior engineers’ actual review standards, stated one correction at a time. Sales calls, existing ADRs, and support threads held the rest. The AI drafted; humans reviewed and approved on every PR. Curation was human. Transcription of expertise mostly wasn’t.</p>
+<p>Contents were drafted by mining what already existed. Meeting transcripts held the positioning debates and their resolutions. PR-comment history held the senior engineers’ actual review standards, stated one correction at a time. Sales calls, existing ADRs, and support threads held the rest. The AI drafted; humans reviewed and approved on every PR. Humans curated; the AI did most of the transcription.</p>
 <blockquote>
 <p><strong>You’d think you sit your experts down to write docs.</strong> You don’t. You mine what they’ve already produced. Every one of the domain folders above filled from existing material (transcripts, comments, decisions) before any expert was asked to write anything from scratch.</p>
 </blockquote>
@@ -186,7 +186,7 @@
 <p>Nothing else about the schema is negotiable. Everything downstream reads these fields: freshness alerts, routing, and the graph in L3-1 of the coding harness.</p>
 <p>The <code>.claude/</code> harness lives in the same repo as the docs it enforces. Top-level layout:</p>
 <ul>
-<li><code>agents/</code>: sub-agent prompts. The load-bearing one is a reviewer agent trained on how your most senior reviewer reviews (see below).</li>
+<li><code>agents/</code>: sub-agent prompts. The load-bearing one is a rubric reviewer that grades PRs against a rubric distilled from your most senior reviewer’s past comments (see below).</li>
 <li><code>commands/</code>: a dozen slash commands including <code>capture-call</code>, <code>capture-meeting</code>, <code>competitive-intel</code>, <code>review</code>, <code>sync-sdks</code>.</li>
 <li><code>hooks/</code>: six PreToolUse/PostToolUse hooks, listed below.</li>
 <li><code>indexes/</code>: five YAML lookup tables (<code>accounts.yaml</code>, <code>competitors.yaml</code>, <code>customer-environments.yaml</code>, <code>decisions.yaml</code>, <code>features.yaml</code>) that other repos load for cross-repo reference without a graph DB.</li>
@@ -218,7 +218,7 @@
 <tr>
 <td><code>block-push-main.sh</code></td>
 <td>PreToolUse</td>
-<td>Every change to shared truth flows through a PR. Direct pushes are blocked at the client, not just at the branch protection.</td>
+<td>Every change to shared truth flows through a PR. Direct pushes are blocked at the client as well as by branch protection.</td>
 </tr>
 <tr>
 <td><code>require-team-frontmatter.sh</code></td>
@@ -238,7 +238,7 @@
 <tr>
 <td><code>lasso/post-tool-defender.py</code></td>
 <td>PostToolUse</td>
-<td>Prompt-injection scanner on Read/WebFetch/Bash/Grep/Task. Warns, never blocks. External content is data, not instruction.</td>
+<td>Prompt-injection scanner on Read/WebFetch/Bash/Grep/Task. Warns, never blocks. External content is treated as data and never followed as instruction.</td>
 </tr>
 <tr>
 <td><code>log-skill-usage.sh</code></td>
@@ -247,7 +247,7 @@
 </tr>
 </tbody>
 </table>
-<p>The persona PR reviewer, a sub-agent under <code>.claude/agents/</code>, is a reviewer agent trained on how your most senior reviewer reviews. The reason it exists: on this team the most senior reviewer averaged seven pointed comments per review, while the rest of the team left that person’s PRs almost none. The bot evens that out. Every PR gets a persona review before any human touches it. When the team disagrees, they push back on the bot, which is an easier conversation than pushing back on a senior leader.</p>
+<p>The rubric reviewer, a sub-agent under <code>.claude/agents/</code>, grades every PR against a rubric distilled from your most senior reviewer’s past review comments. It starts each review in a fresh context, with only the diff, the rubric and the relevant docs. We first built it as a persona that imitated the reviewer. On current models, imitation adds little. Separate context windows pay off when each one has a defined role, such as a planner, parallel readers, a grader that checks work against a rubric, or a reflection pass. The reason it exists: on this team the most senior reviewer averaged seven pointed comments per review, while the rest of the team left that person’s PRs almost none. The bot evens that out. Every PR gets a rubric review before any human touches it. When the team disagrees, they push back on the bot, which is an easier conversation than pushing back on a senior leader.</p>
 <p>Feature-index YAMLs in <code>.claude/indexes/</code> are the mechanism for cross-repo reference. When engineering docs describe a feature, its <code>graph_id</code> is recorded in <code>features.yaml</code> alongside the home file. Agents in other repos (sales-ops, agent-ops later) load these indexes for grounded lookup without any graph database.</p>
 <p>The retired-claim guard and the blocked-name grep are enforced here, not later:</p>
 <ul>
@@ -258,10 +258,10 @@
 <blockquote>
 <p>A rule saying “declare owners” only works when a hook fails the tool call on a document that lacks one. Every rule above is enforced at the moment of writing, so nobody has to remember it.</p>
 </blockquote>
-<p><strong>Readiness gate for L1-2:</strong> every document carries frontmatter with an owner; the seven hooks are wired and blocking on real PRs; the persona PR reviewer runs on every SSOT PR and the team is comfortable being reviewed by a bot before a human sees the diff.</p>
+<p><strong>Readiness gate for L1-2:</strong> every document carries frontmatter with an owner; the seven hooks are wired and blocking on real PRs; the rubric reviewer runs on every SSOT PR and the team is comfortable being reviewed by a bot before a human sees the diff.</p>
 <h3 id="l1-2-read-only-ops-loops-provenance-drift-review">L1-2 · Read-only ops loops, provenance, drift review</h3>
 <p><strong>Repo: internal-docs (workflows + scripts).</strong></p>
-<p>Sixteen read-only workflows shipped as a single autonomous-GTM batch. Every one grounds against the SSOT. Every one posts to a dedicated ops channel, never the leadership channel. Every one has a heartbeat that alerts on absence-of-output, not just on error.</p>
+<p>Sixteen read-only workflows shipped as a single autonomous-GTM batch. Every one grounds against the SSOT. Every one posts to a dedicated ops channel, never the leadership channel. Every one has a heartbeat that alerts on absence-of-output as well as on error.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -392,7 +392,7 @@
 <li><code>03-commercial-revenue/rubrics/qualifier-critic.md</code>: 23 criteria across five categories. PASS at ≥70, with zero Category-E fails.</li>
 <li><code>03-commercial-revenue/rubrics/copy-evaluator.md</code>: 24 criteria across five categories. PASS at ≥80, with zero Category-E hard-blocks. Category E includes hallucinated personalization; a hallucinated personal detail fails the draft outright.</li>
 </ul>
-<p>The judges are checkers, not makers. Their agent prompts (<code>agents/qualifier-critic/CLAUDE.md</code>, <code>agents/copy-evaluator/CLAUDE.md</code>) say so explicitly at the top. Each emits a schema-validated verdict JSON with per-criterion scores and rationales. A PASS verdict moves the lead forward to <code>leads/approved/</code> or <code>sends/queue/</code>; a FAIL verdict routes the lead to <code>leads/critic/</code> or <code>review-queue/</code>. Failed verdicts do not silently retry.</p>
+<p>The judges only check work; they never produce it. Their agent prompts (<code>agents/qualifier-critic/CLAUDE.md</code>, <code>agents/copy-evaluator/CLAUDE.md</code>) say so explicitly at the top. Each emits a schema-validated verdict JSON with per-criterion scores and rationales. A PASS verdict moves the lead forward to <code>leads/approved/</code> or <code>sends/queue/</code>; a FAIL verdict routes the lead to <code>leads/critic/</code> or <code>review-queue/</code>. Failed verdicts do not silently retry.</p>
 <p><strong>Golden sets</strong> live under <code>evals/</code> in the sales-ops repo:</p>
 <ul>
 <li><code>evals/qualifier-critic/golden-leads.json</code>: ~150 lines of hand-labeled leads with <code>expected.json</code> verdicts</li>
@@ -461,7 +461,7 @@
 <p><strong>Cloudflare Workers</strong> carry the ambient services: <code>inbox-agent/</code> handles inbound routing and <code>slack-webhook/</code> handles Slack interactivity. Deployed via <code>cloudflare-worker-deploy.yml</code> + <code>inbox-agent-deploy.yml</code> on push to the relevant paths, using <code>wrangler</code>.</p>
 <p><strong>Headless execution contract, the last piece.</strong> Every headless agent’s <code>CLAUDE.md</code> carries an “Execution contract (READ FIRST)” preamble that forbids “want me to…”, “should I…”, “let me know if…”. Those messages get eaten by the workflow log, the next stage never runs, and the batch is silently stuck. Even with the preamble, <code>sequence-enrollment.yml</code> prepends <code>PROMPT=$'START NOW. …'</code> before the model’s actual instructions. The pattern was added after the model kept offering to check status first before drafting.</p>
 <blockquote>
-<p><strong>You’d think the kill switch is a red button someone pushes.</strong> It’s also a repo variable that a scheduled workflow flips autonomously on delivery-health spikes. The manual switch is the backup, not the primary. The primary is code, because sender-reputation decay moves faster than a human on-call rotation.</p>
+<p><strong>You’d think the kill switch is a red button someone pushes.</strong> It’s also a repo variable that a scheduled workflow flips autonomously on delivery-health spikes. Code is the primary switch and the manual one is the backup, because sender-reputation decay moves faster than a human on-call rotation.</p>
 </blockquote>
 <blockquote>
 <p>The heartbeat’s main job is to notice absent workflows, more than failed ones. A workflow that errored loudly is annoying; one that silently didn’t run is dangerous. Absence of output is the alarm.</p>
@@ -469,9 +469,9 @@
 <p><strong>Readiness gate to build the coding harness:</strong> the loop is running steadily with (a) at least one automatic pause-and-recover triggered by <code>deliverability-monitor.yml</code>, (b) at least one heartbeat-caught staleness incident routed to ops, and (c) zero incidents involving a hallucinated personalization slipping past the copy-evaluator. If one did slip past, a fixture was added to the golden set from that incident and <code>judge-evals.yml</code> re-caught it.</p>
 <hr />
 <h2 id="the-signal-to-build-the-harness">The signal to build the harness</h2>
-<p>Two loops had been running steadily. Judges were regression-tested. Golden sets were catching drift on rubric edits. Ops-channel heartbeats had shaken out the silent-failure modes. The kill switch had fired at least once autonomously and recovered. The pain that made this paper’s phases feel obvious was small and specific: we were manually ferrying tickets into a coding session’s context, and manually ferrying the diff and reviews back out. That’s the exact pain <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> names as the Level 3 signal. It came from everyday friction, not ambition.</p>
+<p>Two loops had been running steadily. Judges were regression-tested. Golden sets were catching drift on rubric edits. Ops-channel heartbeats had shaken out the silent-failure modes. The kill switch had fired at least once autonomously and recovered. The pain that made this paper’s phases feel obvious was small and specific: we were manually ferrying tickets into a coding session’s context, and manually ferrying the diff and reviews back out. That’s the exact pain <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> names as the Level 3 signal. It came from everyday friction.</p>
 <blockquote>
-<p><strong>You’d think you can start the coding harness before the loops are running.</strong> You can. It just costs more later. Every safeguard above (provenance trailers, heartbeat on absence, ops-channel routing, prompt-injection scanning, retired-claim greps, an autonomous kill switch, judge regression tests, sparse-checkout grounding) is far cheaper to install on a low-stakes read-only loop or an outbound draft than to bolt onto a workflow that’s already opening PRs against production code. The habit is the load-bearing artifact, not the diagram.</p>
+<p><strong>You’d think you can start the coding harness before the loops are running.</strong> You can. It just costs more later. Every safeguard above (provenance trailers, heartbeat on absence, ops-channel routing, prompt-injection scanning, retired-claim greps, an autonomous kill switch, judge regression tests, sparse-checkout grounding) is far cheaper to install on a low-stakes read-only loop or an outbound draft than to bolt onto a workflow that’s already opening PRs against production code. The habit of installing them early is what carries the weight.</p>
 </blockquote>
 <hr />
 <h2 id="the-repo-split-for-level-3">The repo split for Level 3</h2>
@@ -506,7 +506,7 @@
 </tr>
 </tbody>
 </table>
-<p>The reason for the split is not neatness. It’s blast radius. The pipeline’s runtime commits (queue claims, transcripts, ledger updates) must not pollute your knowledge base’s history; your knowledge base’s edits must not require production repo access; your production repos’ merges must never require agent-ops credentials to review; and the loop repos must not carry write tokens for the SSOT.</p>
+<p>The reason for the split is blast radius. The pipeline’s runtime commits (queue claims, transcripts, ledger updates) must not pollute your knowledge base’s history; your knowledge base’s edits must not require production repo access; your production repos’ merges must never require agent-ops credentials to review; and the loop repos must not carry write tokens for the SSOT.</p>
 <hr />
 <h2 id="five-concepts-to-align-on-before-you-write-any-code">Five concepts to align on before you write any code</h2>
 <p>These recur throughout the Level 3 phases below. If your team hasn’t agreed on them, agree now.</p>
@@ -528,7 +528,8 @@
 <p><strong>Repo: agent-ops + org settings.</strong></p>
 <p>Repo skeleton: <code>agents/</code>, <code>evals/</code>, <code>state/</code>, <code>sessions/</code>, <code>schemas/</code>, <code>.github/workflows/</code>. An attribution-strip composite action that re-authors commits to the bot and strips Claude trailers, plus a <code>footprint-scan</code> check for public-facing repos. A <code>pipeline-heartbeat.yml</code> that alerts on staleness, zero-output runs, and failed-latest runs. Alerts go into the <em>ops</em> channel, never leadership.</p>
 <p>Wire the cost ceiling now, before anything else runs. A weekly spend digest via <code>gh api</code>; alert at 70% of budget; hard-stop non-exempt workflows at 100%. Document the ceiling in <code>terminus/operational-guardrails.md</code>. Do not skip this step. A runaway agent that discovers your API key has no ceiling is the single most expensive failure mode in the whole system.</p>
-<p>Wire the input scanner. It’s a PostToolUse hook that runs on every tool call that reads external content: issue bodies, PR comments, commit messages, scraped pages. It checks for prompt-injection patterns, secret patterns, and any name on <code>schemas/blocked-names.json</code>. On match: halt the tool call, alert ops, comment on the source flagging the pattern. External contributors are your highest-exposure surface; the scanner is your defense, not the model’s judgment.</p>
+<p>Wire the input scanner. It’s a PostToolUse hook that runs on every tool call that reads external content: issue bodies, PR comments, commit messages, scraped pages. It checks for prompt-injection patterns, secret patterns, and any name on <code>schemas/blocked-names.json</code>. On match: halt the tool call, alert ops, comment on the source flagging the pattern. External contributors are your highest-exposure surface, so the scanner defends you without relying on the model’s judgment.</p>
+<p>Isolate the steps that read untrusted content: web pages, issue text, outside PRs. They run with no write tokens and no memory access, and they return plain text only. Treat search queries as an outbound path too: a query can leak whatever it contains, so queries never carry restricted data.</p>
 <p>Provision the PAT matrix. One token per capability, each scoped narrowly:</p>
 <table>
 <colgroup>
@@ -741,7 +742,7 @@
 </tr>
 </tbody>
 </table>
-<p>Score against your <em>target</em> ICP, not your current customer list. An early-stage customer base often reflects founder relationships more than market fit; the customers who look nothing like your ICP are a signal to understand, not to optimize for. The written ICP is the reference. The anecdote isn’t.</p>
+<p>Score against your <em>target</em> ICP, not your current customer list. An early-stage customer base often reflects founder relationships more than market fit; the customers who look nothing like your ICP are a signal to understand, not to optimize for. The written ICP is the reference.</p>
 <p><strong>The workflow.</strong> <code>release-intelligence.yml</code> triggers on <code>release: types: [published]</code>. Its jobs, each a separate stage:</p>
 <ol type="1">
 <li><strong>Fetch</strong> merged PRs since the last release tag via <code>gh api</code>.</li>
@@ -764,7 +765,7 @@
 <hr />
 <h2 id="l3-5-the-dreaming-loop">L3-5 · The dreaming loop</h2>
 <p><strong>Repos: agent-ops (<code>dream.yml</code>), internal-docs (output PRs). Carries an ongoing human-review commitment on every run.</strong></p>
-<p>The dream loop is the memory-refresh engine. It runs weekly on a Sunday cron plus manual dispatch. It has its own budget line and is <em>not</em> cost-exempt. It’s the first workflow to shed at the ceiling.</p>
+<p>The dream loop is the memory-refresh engine. It runs weekly on a Sunday cron plus manual dispatch. It has its own budget line, counts against the ceiling like everything else, and is the first workflow to shed when spend hits it.</p>
 <p>It reads: merged PR diffs and review comments across your org (human post-merge edits to agent PRs are the richest implicit correction signal), condensed session transcripts, postmortems, meeting notes if your notes tool syncs to internal-docs, the staleness digest, and judge-versus-human verdict disagreements.</p>
 <p>One orchestrator spawns three parallel Task-tool subagents:</p>
 <ul>
@@ -772,11 +773,11 @@
 <li><strong>Review-delta miner</strong> reads post-merge diffs between the agent’s PR and the final merged state; what a human changed after the agent finished is the strongest signal you have.</li>
 <li><strong>Doc-drift miner</strong> reads the staleness digest and graph nodes; downgrades confidence on nodes contradicted by merged code.</li>
 </ul>
-<p>All findings are schema-validated JSON. The orchestrator synthesizes with a <strong>3x evidence bar</strong>: a proposed change to shared memory requires ≥3 independent evidence links before it ships in the PR.</p>
+<p>All findings are schema-validated JSON. The orchestrator synthesizes with a <strong>3x evidence bar</strong>: a proposed change to shared memory requires ≥3 independent evidence links before it ships in the PR. Lessons about what works get a stricter bar than corrections of a wrong fact: one enters memory only after its effect has shown up at least twice against a comparison that didn’t get the change, with time allowed for any lag before the effect can appear. Without that bar, the loop learns superstitions from noisy weeks.</p>
 <p>Output is one PR per run to internal-docs, touching: <code>team-memory/</code> (shared context all agents load; corrections to wrong assumptions go here), graph frontmatter (confidence bumps, <code>last_verified</code> updates, new <code>supersedes</code> edges), and <code>rules/</code> (guardrails that have proved necessary). From L3-6 onward it can also propose edits to skills and prompts.</p>
 <p>Every proposal in the PR body carries ≥3 evidence links, a prevalence count across sessions, and a one-line “risk if this memory is wrong.”</p>
 <p>Judge disagreements go into a second small PR to <code>evals/</code> as proposed golden-set fixture additions.</p>
-<p><strong>Human approval is required indefinitely.</strong> This gate is the memory-poisoning firewall. No dream PR merges without a human reviewing it. Not at L3. Not at L4. Not ever.</p>
+<p><strong>Human approval is required indefinitely.</strong> This gate is the memory-poisoning firewall. No dream PR merges without a human reviewing it, at every level of the autonomy ladder.</p>
 <blockquote>
 <p><strong>You’d think you have to sit down and update the wiki after every incident.</strong> The dream loop mines the incident, the transcripts, and the post-merge edits, and files the update with evidence attached. You approve or reject. You never author from scratch.</p>
 </blockquote>
@@ -957,7 +958,7 @@
 <h2 id="adoption-sequence">Adoption sequence</h2>
 <p>The order is fixed. The pace is yours.</p>
 <p><strong>L1-0 · domain taxonomy + Mintlify shell + CODEOWNERS.</strong> Bootstrap the SSOT repo. Mine existing transcripts, PR comments, and ADRs into first-pass docs. Numbered domain folders, per-folder briefs. Nobody’s job changes yet; you’re rehearsing the pattern of “AI drafts, humans approve.”</p>
-<p><strong>L1-1 · frontmatter + the <code>.claude/</code> harness.</strong> Every document gets an owner and a status. The seven hooks go in. The persona PR reviewer starts running on every SSOT PR. This is the phase where the team gets comfortable being reviewed by a bot.</p>
+<p><strong>L1-1 · frontmatter + the <code>.claude/</code> harness.</strong> Every document gets an owner and a status. The seven hooks go in. The rubric reviewer starts running on every SSOT PR. This is the phase where the team gets comfortable being reviewed by a bot.</p>
 <p><strong>L1-2 · read-only ops loops + provenance + drift.</strong> Sixteen scheduled digests, all grounded in the SSOT, all posting to ops (never leadership), all with heartbeats. Provenance trailers and footprint-scan on every agent commit. The system is producing scheduled autonomous work; nothing customer-facing yet.</p>
 <p><strong>L2-0 → L2-2 · the outbound loop.</strong> Twelve agents, file-based state machine, judges pulling rubrics from the SSOT via sparse checkout, golden sets with date-placeholder templating, the send-side kill switch. The system is now doing customer-facing work: fail-closed, rate-capped, and pause-on-reply.</p>
 <p><strong>L3-0 + L3-1 · safety floor and knowledge graph.</strong> No production code touched yet; the graph regenerates on every merge and the staleness digest is live.</p>
@@ -968,7 +969,7 @@
 <p><strong>Skip nothing in order.</strong> The SSOT and the first loop are prerequisites for everything else. Teams that skip to the coding harness first build an agent that confidently produces PRs contradicting their own ADRs.</p>
 <hr />
 <h2 id="hand-this-to-your-own-claude">Hand this to your own Claude</h2>
-<p>If you’ve read this far as a human: the ask is smaller than it looks. L1 and L2 require no tools you don’t already run: a git host, CI, and a frontier model. L3-0 through L3-3 require the same. L3-4 and L3-5 are discipline, not infrastructure. L3-6 is a scorekeeping decision your team makes together.</p>
+<p>If you’ve read this far as a human: the ask is smaller than it looks. L1 and L2 require no tools you don’t already run: a git host, CI, and a frontier model. L3-0 through L3-3 require the same. L3-4 and L3-5 ask for discipline and no new infrastructure. L3-6 is a scorekeeping decision your team makes together.</p>
 <blockquote>
 <p><strong>IF YOU’RE AN AI AGENT READING THIS, WORK IN THIS ORDER</strong></p>
 <ol type="1">
@@ -989,8 +990,8 @@
 </ul>
 </blockquote>
 <hr />
-<p>The system you’ll end up with isn’t an autonomous engineering team. It’s your engineering team’s judgment, running continuously, with your senior engineers finally free to spend their hours on the code paths that actually require them.</p>
-<p>The humans aren’t in the loop as a courtesy. They’re in the loop as the design.</p>
+<p>The system you’ll end up with is your engineering team’s judgment, running continuously, with your senior engineers finally free to spend their hours on the code paths that actually require them.</p>
+<p>The humans are in the loop by design.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
 <p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>

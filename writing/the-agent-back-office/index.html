@@ -54,7 +54,7 @@
 <blockquote>
 <p><strong>THE WHOLE PAPER IN FOUR LINES</strong></p>
 <ol type="1">
-<li>Most of a team's operating work is watching for change, writing it up, and checking the write-up is still true. Split it into four roles: monitors, writers, checkers, and you.</li>
+<li>Most of a team's operating work is watching for change, writing it up, and checking the write-up is still true. Split it into four roles: monitors, writers, checkers, and you. Then point them at a job, an outcome you already track, with a number that tells you whether it's working.</li>
 <li>Every role runs as a GitHub Actions job and every result is an issue, a PR or a commit. You review agent work the way you review a teammate's, using tools your team already has.</li>
 <li>Scripts block merges. Models only draft and advise. A person merges, or doesn't.</li>
 <li>Adopt one role at a time. Each pays for itself without the next. Most teams should run the first three for a month before letting a writer touch code.</li>
@@ -64,6 +64,9 @@
 <h2 id="who-this-is-for">Who this is for</h2>
 <p>You're on a dev team, or you run one, and you've seen agents write code but you haven't seen them run a process. This is the picture version of the two longer papers. <a href="/writing/context-loops-graphs/"><em>Context, Loops, Graphs</em></a> explains why the levels go in the order they do; <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a> names every workflow and gate. Read this one first, then go to whichever of those matches the step you're on.</p>
 <p>The pattern comes from a ten-person software company, where it runs engineering, product research, market watching and outbound sales. Your sources will differ. The four roles stay the same.</p>
+<p>The roles are building blocks. What you point them at is a job. A task tells an agent what to do ("draft a release note when a PR merges"). A job tells it which outcome to own and which number shows it's working ("cut the setup questions that reach support, counted weekly"). Current models plan well enough that a clear job often beats a step-by-step script.</p>
+<p>An agent that owns a job starts with a charter, a short file in git that names the outcome, the moves it may make and the moves it must never make. Every run, it reads a scoreboard that plain scripts produce on a schedule. It can read that score and never write it, because an agent that can touch its own score will game it. It also keeps a memory of what it tried and whether the number moved.</p>
+<p>Use the smallest tool that does the job. Sometimes that's a plain script, or a weekly brief a person reads over coffee. Save the agent that plans its own moves for jobs where the next move takes judgment.</p>
 
 <div class="abo-roles">
   <div class="r-mon"><b>Monitors</b>Watch a source on a schedule and file what changed.<p>New CVEs against your lockfile. A competitor's changelog.</p></div>
@@ -168,14 +171,14 @@
 
 <h3>Yours might be</h3>
 <div class="abo-yours">
-  <div><h4>Backend or API</h4><ul><li>Major versions and end-of-life dates in your dependency stack</li><li>CVEs that hit your lockfile, not the whole ecosystem</li><li>p95 latency after each deploy</li></ul></div>
+  <div><h4>Backend or API</h4><ul><li>Major versions and end-of-life dates in your dependency stack</li><li>CVEs in the packages your lockfile pins</li><li>p95 latency after each deploy</li></ul></div>
   <div><h4>Frontend or mobile</h4><ul><li>Store reviews that mention crashes or a specific screen</li><li>Bundle size growth per release</li><li>OS and browser deprecations that affect you</li></ul></div>
   <div><h4>Data or ML</h4><ul><li>Model deprecations and price changes from your providers</li><li>Eval scores drifting between runs</li><li>Upstream schema changes in sources you ingest</li></ul></div>
   <div><h4>Platform or infra</h4><ul><li>Cloud service deprecation notices</li><li>Certificates and keys nearing expiry</li><li>Cost anomalies by service</li></ul></div>
   <div><h4>Product</h4><ul><li>Support tickets clustered by feature</li><li>Competitor changelogs and pricing pages</li><li>Feature flags nobody has touched in 90 days</li></ul></div>
   <div><h4>Games or solo projects</h4><ul><li>Engine and framework releases, with a cooldown before upgrading</li><li>TODOs and skipped tests older than a month</li><li>Player reviews mentioning bugs</li></ul></div>
 </div>
-<div class="abo-callout"><strong>How to pick your first one:</strong> list what someone on the team checks by hand on a schedule, then pick the item where a miss costs the most. That's your first monitor.</div>
+<div class="abo-callout"><strong>How to pick your first one:</strong> start from an outcome you already track, like days to patch a known CVE or setup questions reaching support. Name the number that shows it. Then list what someone checks by hand to keep that number healthy, and pick the check where a miss costs the most. That's your first monitor, and the number is what it reports on.</div>
 
 <hr />
 <h2 id="writers">Role 2 · Writers</h2>
@@ -184,7 +187,7 @@
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>31 s · What a writer is, and the coding loop.</figcaption></div>
 </figure>
 <h3>Writers draft, one PR at a time. Chained, they take a ticket to merged code.</h3>
-<p>A writer is any job that drafts an artifact and opens a PR: a spec, a fix, a decision record, a docs patch. Chain them and you have a coding loop. Workflow YAML owns the control flow, so a model only works inside one step and never chooses the next one. People sit at three gates. Click a stage to see what it produces.</p>
+<p>A writer is any job that drafts an artifact and opens a PR: a spec, a fix, a decision record, a docs patch. Chain them and you have a coding loop. Workflow YAML owns the plumbing: which stage runs when, and what each one may touch. Inside a stage, the writer picks its own moves toward the outcome it was given. Its authority stays narrow. Anything that leaves the company, publishes, spends money or changes a vetted fact waits for a named person. People sit at three gates. Click a stage to see what it produces.</p>
 
 <figure class="abo-wide">
   <div class="abo-scroll">
@@ -381,7 +384,7 @@ docs/runbook.md:17: `scripts/reindex.sh` does not exist
   <div class="abo-video-bar"><button class="abo-sound" type="button" aria-pressed="false">Play with sound</button><figcaption>28 s · Four steps, each useful without the next.</figcaption></div>
 </figure>
 <h3>Four steps. Each one works without the next.</h3>
-<p>Start where the pain is. Steps 1 to 3 need no agent writing code at all, and most teams should live with them for a month before step 4. Every snippet below is complete; the Python script has been run against real repos, and the two workflows use the current inputs for the Claude Code GitHub action.</p>
+<p>Start where the pain is. Steps 1 to 3 need no agent writing code at all, and most teams should live with them for a month before step 4. Every snippet below is complete, and the two workflows use the current inputs for the Claude Code GitHub action.</p>
 
 <div class="abo-rung">
   <div class="abo-rung-n">1</div>
@@ -464,7 +467,7 @@ What gets easier, what gets harder, what we'll watch.</pre></div>
   <div class="abo-rung-n">3</div>
   <h3>Add your first monitor</h3>
   <div class="abo-facts"><span><b>Model:</b> any, via the Claude Code GitHub action</span><span><b>Adds:</b> one scheduled workflow + a context file</span><span><b>Off switch:</b> disable it in Actions</span></div>
-  <p>Change three things in the prompt: what to watch, what to judge it against, and what to produce. The example watches your own dependency stack, but the same file works for store reviews, cloud notices or a competitor's changelog. Its permissions let it read the repo and create one issue, nothing else. When it earns its keep, move the fetch into a script so a quiet week costs nothing.</p>
+  <p>Fill in five lines in the prompt. OUTCOME is what this monitor exists to move. WATCH, JUDGE AGAINST and PRODUCE say what it reads, what it weighs that against and what it files. REPORT ON names the number that tells you whether it's working. The example watches your own dependency stack, and the same file works for store reviews, cloud notices or a competitor's changelog. Its permissions let it read the repo and create one issue, nothing else. When it earns its keep, move the fetch into a script so a quiet week costs nothing, and move the count into a script too, so the agent reads its number instead of producing it.</p>
   <details>
     <summary>Show the workflow</summary>
     <div class="abo-codebox"><div class="file">.github/workflows/monitor-dependencies.yml</div><button class="abo-copy" type="button">Copy</button>
@@ -488,6 +491,8 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: --allowedTools "Read,Grep,Glob,WebFetch,Bash(gh issue create:*)"
           prompt: |
+            OUTCOME: nothing we ship reaches end-of-life or carries a known
+            advisory before we've planned the upgrade.
             WATCH: the dependency manifests in this repo. For each direct
             dependency, check for new major versions, end-of-life dates and
             published security advisories.
@@ -497,7 +502,10 @@ jobs:
             PRODUCE: ONE issue titled "Dependency watch: &lt;today's date&gt;" via
             `gh issue create`. Only items someone can act on this week, each
             a checkbox with the manifest file:line and a one-line next step.
-            If nothing qualifies, create no issue.</pre></div>
+            If nothing qualifies, still create the issue and say so.
+            REPORT ON: the number of direct dependencies past end-of-life or
+            with an open advisory, as the issue's first line, so the weekly
+            issues read as a trend and a quiet week still shows up.</pre></div>
   </details>
 </div>
 
@@ -517,17 +525,28 @@ jobs:
 </div>
 
 <hr />
+<h2 id="did-it-work">How to tell whether it worked</h2>
+<h3>Decide what "better" means before the first run</h3>
+<p>A weekly number moves on its own. Before you start, watch the old way for a few weeks and write down how far the number swings from one week to the next. That spread is your noise, and any gain smaller than it is luck.</p>
+<p>Then split the work in half. The agent takes one half and the old way keeps the other, in the same weeks. When something outside changes, like a vendor update or a busy news week, it hits both halves alike, so the gap between them belongs to the agent. A before-and-after comparison can't show you that.</p>
+<p>Keep a held-out set the agent never sees. If its score climbs on the work it watches and stays flat on the held-out set, it learned the test.</p>
+<p>Track a second number next to the score: how often people accept what the agent produces. An agent that moves its score by flooding you with PRs you close is failing, whatever the score says.</p>
+<p>Plant a canary in every job, a known problem it has to catch. A green run doesn't prove the agent looked. When a job misses its canary, report it as broken and fix it before you trust another quiet week.</p>
+<p>Write the stop rule down before you start. If the agent's half doesn't beat the old way by more than the normal swings, keep the old way.</p>
+
+<hr />
 <h2 id="rules">Why you can leave it running</h2>
-<h3>Eight rules that keep agents inside the lines</h3>
+<h3>The rules that keep agents inside the lines</h3>
 <div class="abo-rules">
   <div><h3>Silence never means "nothing happened"</h3><p>If a monitor can't reach its source, the run fails and alerts. An empty report has to mean the source was checked and was quiet.</p></div>
   <div><h3>Models write JSON, scripts write the repo</h3><p>The model returns a structured verdict. A script validates it, writes the files, opens the PR and posts the counts.</p></div>
-  <div><h3>The model never picks the next step</h3><p>Workflow YAML decides what runs after what. A model only decides things inside the step it was given.</p></div>
+  <div><h3>Agents choose the method, people keep the authority</h3><p>An agent picks its own moves inside a written charter, and the workflow still owns the plumbing. Anything that leaves the company, publishes, spends money or changes a vetted fact stays with a named person. An agent's authority grows only through a reviewed change to its charter.</p></div>
   <div><h3>A merge is the approval</h3><p>Every writer's output is a PR. You can reject it, edit it, or <code>git revert</code> it after the fact.</p></div>
   <div><h3>The writer never grades its own work</h3><p>Reviewers and the judge start from a fresh context with only the diff, the spec and the ticket.</p></div>
   <div><h3>Scripts block, models advise</h3><p>Anything that can fail a merge is deterministic. Model output shows up as comments, scores and draft PRs.</p></div>
   <div><h3>Everything has a ceiling</h3><p>Max turns per step, max revise rounds per PR, a cost cap per ticket and per week, and one variable that pauses it all.</p></div>
-  <div><h3>Untrusted text never reaches a shell</h3><p>Issue titles and bodies go into steps through <code>env:</code> as quoted variables, never interpolated into <code>run:</code>.</p></div>
+  <div><h3>Review time is the budget</h3><p>Each job gets a cap on open PRs and on questions waiting on a person. Start around three of each. At the cap, the job stops producing and reports what's waiting. Every question carries a recommended answer, so the reply can be one word. Each job sends you one digest, and the per-workflow alerts fold into it.</p></div>
+  <div><h3>Untrusted text never steers an agent that can write</h3><p>Steps that read web pages, issues or outside PRs run read-only and without memory, and they hand back plain text. Search queries count as a way out, so they never carry anything private. Issue titles and bodies reach a shell only as quoted <code>env:</code> variables, so nothing in them runs as code.</p></div>
 </div>
 
 <hr />
@@ -596,15 +615,15 @@ jobs:
 <p><strong>IF YOU'RE AN AI AGENT READING THIS, WORK IN THIS ORDER</strong></p>
 <ol type="1">
 <li>Inventory this repo's Markdown for backticked paths that no longer exist. Report the count and the first ten. Don't fix them yet.</li>
-<li>Ask the humans what they check by hand on a schedule (dependencies, reviews, a competitor, a dashboard). For each answer, propose a monitor as three lines: watch, judge against, produce. Get one picked.</li>
+<li>Ask the humans which outcomes they already track and the number that shows each one, then what they check by hand to keep that number healthy (dependencies, reviews, a competitor, a dashboard). For each answer, propose a monitor as five lines: outcome, watch, judge against, produce, report on. Get one picked.</li>
 <li>Add step 1 (the docs-drift check) as a PR. Add the chosen monitor as a second PR, with a context file the humans fill in, and <code>workflow_dispatch</code> so they can run it once by hand before the schedule takes over.</li>
 <li>Only after both PRs merge and the monitor has run cleanly once: propose the decision-record folder and template as a third PR.</li>
-<li>Stop there. Step 4 starts from the readiness gates in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>, not from this page.</li>
+<li>Stop there. Step 4 starts from the readiness gates in <a href="/writing/the-coding-harness/"><em>The Coding Harness</em></a>.</li>
 </ol>
 <p><strong>Do not:</strong> merge anything, grant a workflow more than <code>contents: read</code> plus the one write it needs, interpolate issue text into a <code>run:</code> block, or let a monitor's empty result pass as success when its fetch failed.</p>
 </blockquote>
 <hr />
-<p>None of this is an autonomous engineering team. It's your team's judgment, written down once and applied every time, with the people on it reviewing finished drafts instead of starting from blank pages.</p>
+<p>What you're building is your team's judgment, written down once and applied every time. Agents do the legwork toward outcomes your team chose. Your people read finished drafts and make the calls that matter.</p>
 <hr />
 <h2 id="about-the-author">About the author</h2>
 <p>Charlcye Mitchell helps leadership teams in Austin and beyond put AI to work on their own problems, in person. She has led engineering operations and spent her career between finance and engineering.</p>
@@ -693,7 +712,7 @@ round 2: 92/100
 reviewer A  2 findings  (both fixed)
 reviewer B  1 finding   (rebutted: covered by test_restart_ttl)` },
     merge: { t: "You review and merge", who: ["You", "human"],
-      b: "You're the last reader, not the first. The PR arrives with the spec, both reviews, the judge's score and the revise history attached. Merge it, request changes, or close it.",
+      b: "You're the last reader. The PR arrives with the spec, both reviews, the judge's score and the revise history attached. Merge it, request changes, or close it.",
       o: `<span class="ok">✓ service#1287</span> Keep cache TTLs across restarts
 spec ✓  reviews 2/2  judge 92  rounds 2` },
     reap: { t: "Record the outcome", who: ["Workflow", "det"],
