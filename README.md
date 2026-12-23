@@ -34,7 +34,8 @@ Every push to `main` triggers a deploy at
 - `tools/ai-data-stack/build_cves.py` — rebuilds `cves.json` from the NVD and the CISA KEV catalog
 - `funding-signal/` — weekly funding signal pages and feed (generated, static HTML)
 - `lightshow/` — program and cast for the Christmas light show
-- `_redirects` — Cloudflare Pages redirect rules (currently just `www` → apex)
+- `agents-club/`, `corporate-finance/`, `job-hunt/`, `pashmaloo/` — short personal pages
+- `_redirects` — Cloudflare Pages redirect rules (`www` → apex, plus short links such as `/nyc`)
 
 ## Contact
 
